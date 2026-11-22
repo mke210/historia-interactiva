@@ -261,6 +261,9 @@ main{padding:34px clamp(16px,4vw,54px) 60px;min-width:0}
 .tema-btn{padding:7px 9px;gap:8px;border-radius:10px;font-size:.84rem;line-height:1.2}
 .tema-btn .num{width:24px;height:24px;font-size:.76rem}
 .tema-btn span small{font-size:.68rem}
+.tema-btn:not(.activo) span small{display:none}
+.tema-btn{padding:6px 9px}
+.temas{gap:5px}
 .firma{font-size:.74rem}
 .app.plegado{grid-template-columns:54px 1fr}
 .app.plegado .lateral{padding:14px 6px;align-items:center}
@@ -876,308 +879,1803 @@ const TEMAS = [
   ]
 },
 {
-  id: 'poblamiento-mesoamerica',
-  emoji: '🌽',
-  titulo: 'Poblamiento de América y auge de Mesoamérica',
-  corto: 'Rutas, teorías y civilizaciones',
-  imagen: 'infografia-poblamiento-mesoamerica.jpg',
-  alt: 'Infografía del poblamiento de América (rutas y teorías) y del auge de Mesoamérica (culturas, logros y avances).',
-  porJuego: 10,
-  dim: [1408, 768],
-  zonas: [
-    {t:'Primeras evidencias', r:[58,100,190,288],
-     intro:'Los restos más antiguos nos dicen <b>cuándo y cómo</b> llegaron los primeros pobladores.',
-     puntos:[
-       '<b>Clovis</b> (Nuevo México, Estados Unidos): ahí se hallaron puntas de lanza de piedra de unos 13,000 años de antigüedad.',
-       '<b>Monte Verde</b> (Chile): tiene unos 14,500 años. Demostró que había gente en América <b>antes</b> de lo que se creía.',
-       'Las evidencias son <b>puntas de proyectil</b>, herramientas, restos de fogatas y huesos de animales cazados.',
-       'Los arqueólogos calculan su edad con métodos como el <b>carbono 14</b>.'],
-     dato:'En México, en una cueva inundada de Quintana Roo, se encontró el esqueleto de “Naia”, una joven que vivió hace unos 13,000 años.'},
-    {t:'Ruta de Beringia', r:[335,112,385,125],
-     intro:'También llamada <b>teoría del estrecho de Bering</b>: es la explicación más aceptada.',
-     puntos:[
-       'Durante la <b>última glaciación</b> gran parte del agua estaba congelada y el nivel del mar bajó muchísimo.',
-       'Entre <b>Siberia (Asia)</b> y <b>Alaska (América)</b> quedó al descubierto un puente de tierra llamado <b>Beringia</b>.',
-       'Grupos de cazadores cruzaron <b>a pie</b>, siguiendo a las manadas de mamuts y otros animales.',
-       'Después avanzaron poco a poco hacia el sur, hasta poblar todo el continente.'],
-     dato:'Hoy en ese lugar hay mar: el estrecho de Bering separa a Rusia de Alaska por unos 85 kilómetros.'},
-    {t:'Cazadores-recolectores nómadas', r:[340,238,255,148],
-     intro:'Los primeros pobladores eran <b>nómadas</b> que vivían de la caza y la recolección.',
-     puntos:[
-       'Cazaban <b>megafauna</b>: animales enormes como el <b>mamut</b>, el <b>mastodonte</b> y el perezoso gigante.',
-       'También pescaban y recolectaban frutos, semillas y raíces.',
-       'Se movían en <b>grupos pequeños</b> y fabricaban lanzas con puntas de piedra.',
-       'Aprovechaban todo del animal: carne, piel para abrigarse y huesos para herramientas.'],
-     dato:'En Santa Lucía, Estado de México, se han encontrado los restos de cientos de mamuts: es uno de los hallazgos más grandes del mundo.'},
-    {t:'Ruta Costera del Pacífico', r:[735,195,175,65],
-     intro:'Propone que algunos grupos avanzaron <b>bordeando la costa</b> del océano Pacífico.',
-     puntos:[
-       'Habrían viajado a pie por la orilla y en <b>embarcaciones sencillas</b>, de norte a sur.',
-       'Se alimentaban de <b>peces, mariscos</b> y animales marinos.',
-       'Esta ruta explicaría por qué hay sitios tan antiguos en Sudamérica, como <b>Monte Verde</b>.',
-       'Es difícil de comprobar: la costa de aquella época hoy está <b>bajo el mar</b>.'],
-     dato:'Muchos especialistas piensan que esta ruta y la de Beringia se complementan: no son teorías enemigas.'},
-    {t:'Ruta Transpacífica', r:[600,265,340,118],
-     intro:'Plantea que algunos grupos llegaron navegando <b>desde Oceanía y Asia</b>, cruzando el Pacífico.',
-     puntos:[
-       'La propuso el investigador francés <b>Paul Rivet</b>.',
-       'Se basó en <b>parecidos</b> entre pueblos de Oceanía y de Sudamérica: palabras, costumbres y objetos.',
-       'Habrían viajado en <b>balsas o canoas</b>, de isla en isla.',
-       'Hoy se considera que <b>no fue la ruta principal</b> del poblamiento, pues tiene pocas pruebas.'],
-     dato:'El camote es originario de América, pero se cultivaba en las islas de Polinesia desde antes de la llegada de los europeos: una pista de contactos a través del océano.'},
-    {t:'Ruta del Atlántico Norte', r:[985,180,175,75],
-     intro:'Propone que algunos grupos llegaron <b>desde Europa</b>, bordeando los hielos del Atlántico.',
-     puntos:[
-       'Se apoya en el parecido entre algunas <b>puntas de piedra</b> de Europa y de Norteamérica.',
-       'Es la teoría <b>menos aceptada</b>: la mayoría de los especialistas la rechaza.',
-       'Los estudios de <b>ADN</b> indican que los primeros pobladores de América venían de <b>Asia</b>.'],
-     dato:'En ciencia, una teoría se acepta o se descarta según las pruebas. Por eso las explicaciones cambian cuando aparecen nuevos hallazgos.'},
-    {t:'Adaptación al medio ambiente', r:[1090,296,258,90],
-     intro:'Cuando el clima cambió, los grupos humanos tuvieron que <b>cambiar su forma de vida</b>.',
-     puntos:[
-       'Al terminar la glaciación el clima se volvió más cálido y la <b>megafauna se extinguió</b>.',
-       'Comenzaron a cazar animales pequeños, a pescar y a recolectar más plantas.',
-       'Observando las plantas aprendieron a sembrarlas: así nació la <b>agricultura</b>.',
-       'Con la agricultura se volvieron <b>sedentarios</b> y formaron las primeras aldeas.'],
-     dato:'El maíz fue domesticado en México hace unos 9,000 años a partir de una planta silvestre llamada teocintle.'},
-    {t:'Mesoamérica: el área cultural', r:[55,438,442,286],
-     intro:'<b>Mesoamérica</b> es la región donde se desarrollaron las grandes civilizaciones del México antiguo.',
-     puntos:[
-       'Abarcaba el <b>centro y sur de México</b> y parte de Centroamérica (Guatemala, Belice, El Salvador y Honduras).',
-       'Sus regiones principales: <b>Altiplano Central</b>, costa del <b>Golfo</b>, <b>Oaxaca</b>, zona <b>Maya</b> y Occidente.',
-       'Sus pueblos compartían rasgos: cultivo de maíz, pirámides, calendario, juego de pelota y varios dioses.',
-       'Al norte estaba <b>Aridoamérica</b>, una zona seca habitada por grupos nómadas.'],
-     dato:'La palabra “Mesoamérica” la propuso el investigador Paul Kirchhoff en 1943. Significa “América media”.'},
-    {t:'Olmecas', r:[528,482,128,124],
-     intro:'La <b>cultura madre</b>, famosa por sus <b>cabezas colosales</b>.',
-     puntos:[
-       'Vivieron en la costa del Golfo (<b>Veracruz y Tabasco</b>) hace más de 3,000 años.',
-       'Sus centros principales fueron <b>San Lorenzo</b>, <b>La Venta</b> y <b>Tres Zapotes</b>.',
-       'Sus cabezas colosales de piedra pesan varias toneladas.',
-       'Influyeron en las culturas que vinieron después: por eso se les llama “cultura madre”.'],
-     dato:'Su animal sagrado era el jaguar, que aparece en muchas de sus esculturas.'},
-    {t:'Mayas', r:[648,482,156,130],
-     intro:'Destacaron en <b>matemáticas</b> y <b>astronomía</b>, y construyeron grandes pirámides.',
-     puntos:[
-       'Vivieron en el sureste de México y en Centroamérica.',
-       '<b>Tikal</b> está en Guatemala y <b>Chichén Itzá</b> en Yucatán.',
-       'Usaban el <b>cero</b> y contaban de 20 en 20.',
-       'Podían predecir <b>eclipses</b> y conocían los movimientos de Venus.'],
-     dato:'Los números mayas se escribían con solo tres signos: un punto (1), una raya (5) y una concha (0).'},
-    {t:'Teotihuacán', r:[802,482,132,124],
-     intro:'La <b>“Ciudad de los Dioses”</b>, con su enorme <b>Pirámide del Sol</b>.',
-     puntos:[
-       'Está en el Valle de México, cerca de la actual Ciudad de México.',
-       'Fue una de las ciudades <b>más grandes del mundo</b> en su época, con más de 100,000 habitantes.',
-       'Sus construcciones principales: la <b>Pirámide del Sol</b>, la <b>Pirámide de la Luna</b> y la <b>Calzada de los Muertos</b>.',
-       'No se sabe con certeza qué lengua hablaban ni cómo se llamaban a sí mismos.'],
-     dato:'La Pirámide del Sol mide unos 65 metros de altura: como un edificio de 20 pisos.'},
-    {t:'Zapotecas', r:[518,604,180,118],
-     intro:'Fundaron <b>Monte Albán</b> y desarrollaron el <b>calendario</b>.',
-     puntos:[
-       'Se desarrollaron en los <b>Valles Centrales de Oaxaca</b>.',
-       '<b>Monte Albán</b> fue construida en lo alto de un cerro, hace unos 2,500 años.',
-       'Crearon uno de los primeros sistemas de <b>escritura</b> y de <b>calendario</b> de Mesoamérica.',
-       'Otra ciudad importante fue <b>Mitla</b>, famosa por sus grecas de piedra.'],
-     dato:'Para construir Monte Albán aplanaron la cima del cerro. Desde ahí se dominan con la vista los tres valles de Oaxaca.'},
-    {t:'Aztecas / Mexicas', r:[718,604,205,118],
-     intro:'Fundaron <b>Tenochtitlán</b>, con su sistema de canales, y formaron la <b>Triple Alianza</b>.',
-     puntos:[
-       'Fundaron <b>Tenochtitlán</b> en 1325, sobre un islote del lago de Texcoco.',
-       'La ciudad tenía <b>canales</b> por donde circulaban canoas, y calzadas que la unían con tierra firme.',
-       'La <b>Triple Alianza</b> fue la unión de Tenochtitlán, Texcoco y Tlacopan para dominar a otros pueblos.',
-       'Los pueblos dominados les pagaban <b>tributo</b>: alimentos, telas, plumas y cacao.'],
-     dato:'Cuando llegaron los españoles, Tenochtitlán era más grande que la mayoría de las ciudades de Europa.'},
-    {t:'Agricultura', r:[960,482,135,120],
-     intro:'Cultivaban <b>maíz, frijol y calabaza</b> con dos sistemas: la <b>milpa</b> y las <b>chinampas</b>.',
-     puntos:[
-       'En la <b>milpa</b> se siembran juntos el maíz, el frijol y la calabaza, y las tres plantas se ayudan entre sí.',
-       'Las <b>chinampas</b> eran parcelas construidas sobre el agua de los lagos, muy fértiles.',
-       'También cultivaban <b>chile</b>, jitomate, cacao, aguacate y algodón.',
-       'El <b>maíz</b> era la base de su alimentación y era considerado sagrado.'],
-     dato:'Con el maíz hacían tortillas, tamales y atole… igual que hoy, miles de años después.'},
-    {t:'Escritura jeroglífica y códices', r:[1098,482,130,112],
-     intro:'Registraban su historia con <b>jeroglíficos</b> en piedra y en libros llamados <b>códices</b>.',
-     puntos:[
-       'Los <b>jeroglíficos</b> son dibujos y signos que representan ideas, palabras o sonidos.',
-       'Los <b>códices</b> se pintaban sobre papel amate o piel de venado, y se doblaban como un biombo.',
-       'En ellos anotaban su <b>historia</b>, sus dioses, calendarios y tributos.',
-       'La escritura <b>maya</b> fue la más completa de toda América.'],
-     dato:'Quedan muy pocos códices anteriores a la Conquista; la mayoría fueron destruidos. Varios de los que se conservan son mixtecos, de Oaxaca.'},
-    {t:'Calendarios complejos', r:[1238,482,112,120],
-     intro:'Usaban dos calendarios al mismo tiempo: uno <b>ritual</b> y otro <b>solar</b>.',
-     puntos:[
-       'El calendario <b>solar</b> tenía <b>365 días</b> y servía para organizar las siembras y cosechas.',
-       'El calendario <b>ritual</b> tenía <b>260 días</b> y se usaba para las ceremonias religiosas.',
-       'Los dos coincidían cada <b>52 años</b>: para ellos era como un “siglo”.',
-       'Los crearon observando con paciencia el Sol, la Luna y las estrellas.'],
-     dato:'Cada 52 años los mexicas celebraban la ceremonia del Fuego Nuevo: apagaban todos los fuegos y encendían uno nuevo.'},
-    {t:'Religión politeísta', r:[960,602,130,116],
-     intro:'Eran <b>politeístas</b>: creían en muchos dioses, relacionados con la naturaleza.',
-     puntos:[
-       '<b>Quetzalcóatl</b>, la serpiente emplumada, era dios del viento y la sabiduría.',
-       '<b>Tláloc</b> era el dios de la lluvia, muy importante para los agricultores.',
-       'Había dioses del Sol, del maíz, de la Luna y de la muerte.',
-       'Les hacían ceremonias y ofrendas para pedir lluvia y buenas cosechas.'],
-     dato:'La serpiente emplumada fue adorada por muchos pueblos: los mayas la llamaban Kukulcán.'},
-    {t:'Comercio interregional', r:[1090,602,146,116],
-     intro:'Intercambiaban productos entre regiones lejanas, como <b>jade, obsidiana y cacao</b>.',
-     puntos:[
-       'El <b>jade</b> era la piedra más valiosa; con él hacían joyas y máscaras.',
-       'La <b>obsidiana</b> es un vidrio volcánico muy filoso: servía para hacer cuchillos y puntas de flecha.',
-       'El <b>cacao</b> se usaba para preparar chocolate y también <b>como moneda</b>.',
-       'El intercambio se hacía en grandes mercados, llamados <b>tianguis</b>.'],
-     dato:'La palabra “tianguis” viene del náhuatl “tianquiztli” (mercado) y la seguimos usando hoy.'},
-    {t:'Arte, escultura y arquitectura', r:[1236,602,124,124],
-     intro:'Construyeron <b>templos piramidales</b> y crearon un arte admirado en todo el mundo.',
-     puntos:[
-       'Sus pirámides eran <b>basamentos escalonados</b> con un templo en la parte más alta.',
-       'Esculpían en piedra dioses, gobernantes y animales sagrados.',
-       'Pintaban <b>murales</b> de muchos colores, como los de Bonampak.',
-       'Construyeron canchas para el <b>juego de pelota</b>, que era deporte y ceremonia a la vez.'],
-     dato:'A diferencia de las pirámides de Egipto, que eran tumbas, las de Mesoamérica eran sobre todo bases para templos.'}
+  "id": "poblamiento-mesoamerica",
+  "emoji": "🌽",
+  "titulo": "Poblamiento de América y auge de Mesoamérica",
+  "corto": "Migraciones y grandes culturas",
+  "imagen": "infografia-poblamiento-america.jpg",
+  "alt": "Infografía del poblamiento de América (cómo ocurrió, el puente de Bering, rutas y consecuencias) y del auge de Mesoamérica (cuándo y dónde, grandes culturas, logros y factores de su auge).",
+  "porJuego": 10,
+  "dim": [
+    1312,
+    1199
   ],
-  preguntas: [
-    {i:'🧊', p:'¿Con qué otro nombre se conoce la Ruta de Beringia?', o:['Teoría del Estrecho de Bering','Ruta del Atlántico Norte','Ruta Transpacífica','Ruta de la Seda'], e:'La Ruta de Beringia es la teoría del Estrecho de Bering.'},
-    {i:'🌊', p:'¿Qué ruta propone que los pobladores avanzaron por la orilla del océano?', o:['Ruta Costera del Pacífico','Ruta de Beringia','Ruta del Atlántico Norte','Ruta del Golfo'], e:'La Ruta Costera del Pacífico.'},
-    {i:'🛶', p:'Según la Ruta Transpacífica, ¿desde dónde llegaron los pobladores?', o:['Desde Oceanía y Asia','Desde Europa','Desde África','Desde la Antártida'], e:'La Ruta Transpacífica propone que llegaron desde Oceanía/Asia.'},
-    {i:'🧭', p:'Según la Ruta del Atlántico Norte, ¿desde dónde llegaron los pobladores?', o:['Desde Europa','Desde Oceanía','Desde Asia','Desde Sudamérica'], e:'La Ruta del Atlántico Norte propone que llegaron desde Europa.'},
-    {i:'🔎', p:'¿Cuáles son dos sitios clave con las primeras evidencias?', o:['Clovis y Monte Verde','Tikal y Chichén Itzá','Monte Albán y Mitla','Ur y Babilonia'], e:'Los sitios clave son Clovis y Monte Verde.'},
-    {i:'🏹', p:'¿Cómo vivían los primeros pobladores de América?', o:['Como cazadores-recolectores nómadas','Como agricultores sedentarios','Como comerciantes en ciudades','Como navegantes y pescadores únicamente'], e:'Eran cazadores-recolectores nómadas.'},
-    {i:'🐘', p:'¿Qué tipo de animales cazaban los primeros pobladores?', o:['Megafauna, como mamuts y mastodontes','Caballos y vacas','Gallinas y cerdos','Ovejas y cabras'], e:'Cazaban megafauna, como mamuts y mastodontes.'},
-    {i:'🗿', p:'¿Qué civilización es la “cultura madre”, famosa por sus cabezas colosales?', o:['Olmecas','Mayas','Zapotecas','Aztecas'], e:'Los olmecas: cultura madre, cabezas colosales.'},
-    {i:'🔢', p:'¿Qué civilización destacó en matemáticas y astronomía?', o:['Mayas','Olmecas','Zapotecas','Teotihuacanos'], e:'Los mayas destacaron en matemáticas y astronomía.'},
-    {i:'🏯', p:'¿A qué civilización pertenecen las pirámides de Tikal y Chichén Itzá?', o:['Mayas','Aztecas','Olmecas','Zapotecas'], e:'Tikal y Chichén Itzá son ciudades mayas.'},
-    {i:'☀️', p:'¿Cómo se le conoce a Teotihuacán?', o:['Ciudad de los Dioses','Cultura madre','Ciudad de los canales','Ciudad de las nubes'], e:'Teotihuacán es la Ciudad de los Dioses, donde está la Pirámide del Sol.'},
-    {i:'⛰️', p:'¿Qué civilización construyó Monte Albán?', o:['Zapotecas','Mayas','Olmecas','Aztecas'], e:'Monte Albán es de los zapotecas.'},
-    {i:'🦅', p:'¿Qué civilización fundó Tenochtitlán y formó la Triple Alianza?', o:['Aztecas / Mexicas','Mayas','Olmecas','Zapotecas'], e:'Los aztecas o mexicas: Tenochtitlán, sistema de canales, Triple Alianza.'},
-    {i:'🌽', p:'¿Cuáles eran los tres cultivos principales de Mesoamérica?', o:['Maíz, frijol y calabaza','Trigo, arroz y cebada','Papa, café y caña','Arroz, soya y té'], e:'Agricultura de maíz, frijol y calabaza.'},
-    {i:'🚜', p:'¿Qué sistemas agrícolas usaban en Mesoamérica?', o:['Milpa y chinampas','Terrazas de arroz','Invernaderos','Riego con molinos'], e:'Usaban la milpa y las chinampas.'},
-    {i:'📖', p:'¿Cómo registraban su historia los pueblos mesoamericanos?', o:['Con escritura jeroglífica y códices','Con escritura cuneiforme','Con el alfabeto latino','Con huesos oráculo'], e:'Con escritura jeroglífica y códices.'},
-    {i:'📆', p:'¿Qué tipos de calendario tenían?', o:['Ritual y solar','Lunar y semanal','Solo uno de 12 meses','Ninguno'], e:'Tenían calendarios complejos: ritual y solar.'},
-    {i:'🐍', p:'¿Cómo era la religión en Mesoamérica?', o:['Politeísta, con dioses como Quetzalcóatl y Tláloc','Monoteísta, con un solo dios','No tenían religión','Solo adoraban al faraón'], e:'Era politeísta: creían en varios dioses, como Quetzalcóatl y Tláloc.'},
-    {i:'💎', p:'¿Qué productos intercambiaban en el comercio interregional?', o:['Jade, obsidiana y cacao','Seda, arroz y té','Oro, trigo y caballos','Hierro, lana y vino'], e:'Comerciaban jade, obsidiana y cacao.'},
-    {i:'🏛️', p:'¿Qué tipo de construcciones destacan en su arquitectura?', o:['Templos piramidales','Castillos con murallas','Zigurats de adobe','Palacios de madera'], e:'Destacan los templos piramidales.'}
+  "zonas": [
+    {
+      "t": "¿Cómo ocurrió?",
+      "r": [
+        5,
+        172,
+        312,
+        395
+      ],
+      "intro": "Los primeros seres humanos llegaron a América <b>desde Asia</b>, cruzando el <b>Estrecho de Bering</b> durante la última glaciación.",
+      "puntos": [
+        "Hace aproximadamente <b>15,000 a 20,000 años</b>, según la infografía. Algunos hallazgos recientes sugieren que pudieron llegar incluso antes, y los científicos lo siguen estudiando.",
+        "No llegaron todos juntos: fueron <b>varias oleadas</b> de grupos pequeños, a lo largo de miles de años.",
+        "Eran cazadores-recolectores <b>nómadas</b>: se movían siguiendo a los animales y los frutos de cada temporada.",
+        "Al avanzar fueron <b>adaptándose</b> a lugares muy distintos: hielo, bosques, costas, selvas y desiertos."
+      ],
+      "dato": "Sabemos que venían de Asia por las pruebas de ADN, que muestran un parentesco entre los pueblos originarios de América y poblaciones del noreste de Asia."
+    },
+    {
+      "t": "Puente de Bering",
+      "r": [
+        318,
+        172,
+        365,
+        400
+      ],
+      "intro": "Durante la glaciación el <b>mar bajó</b> y quedó al descubierto una enorme franja de tierra entre Asia y América.",
+      "puntos": [
+        "Gran parte del agua del planeta estaba <b>convertida en hielo</b>, así que el nivel del mar era mucho más bajo que el de hoy (más de 100 metros).",
+        "Esa franja de tierra se conoce como <b>Beringia</b> o “puente de Bering” y unía a <b>Siberia con Alaska</b>.",
+        "Los grupos humanos la cruzaron <b>caminando</b>, siguiendo a animales como los mamuts.",
+        "Al terminar la glaciación el hielo se derritió, el mar subió y el puente quedó <b>cubierto por agua</b>: hoy es el Estrecho de Bering."
+      ],
+      "dato": "Hoy el Estrecho de Bering separa a Rusia de Alaska (Estados Unidos) por unos 85 kilómetros de mar."
+    },
+    {
+      "t": "Rutas principales",
+      "r": [
+        5,
+        572,
+        392,
+        402
+      ],
+      "intro": "Las flechas del mapa muestran cómo los pueblos se fueron <b>extendiendo de norte a sur</b> por todo el continente.",
+      "puntos": [
+        "Entraron por el <b>noroeste de Norteamérica</b> (Alaska), el punto de llegada desde Asia.",
+        "Se piensa que avanzaron por tierra, entre los glaciares, y también <b>bordeando la costa del Pacífico</b>.",
+        "Atravesaron <b>Mesoamérica y Centroamérica</b> y se extendieron por toda <b>Sudamérica</b>, hasta llegar a su extremo sur.",
+        "En unos pocos miles de años había grupos humanos en <b>casi todo el continente</b>."
+      ],
+      "dato": "Es uno de los recorridos humanos más largos de la historia: de Alaska hasta el extremo sur de Sudamérica."
+    },
+    {
+      "t": "Consecuencias",
+      "r": [
+        405,
+        595,
+        285,
+        378
+      ],
+      "intro": "El poblamiento hizo que en América surgieran <b>muchos pueblos y culturas distintos</b>.",
+      "puntos": [
+        "<b>Diversificación de culturas</b>: cada grupo desarrolló su propia lengua, costumbres y creencias.",
+        "<b>Adaptación a diversos entornos</b>: aprendieron a vivir en selvas, desiertos y montañas, y cada ambiente dio un modo de vida distinto.",
+        "<b>Sociedades complejas</b>: con la agricultura se formaron aldeas, ciudades y grandes civilizaciones, como las de Mesoamérica y los Andes.",
+        "Esa variedad sigue viva hoy: en México se hablan <b>68 lenguas indígenas</b>."
+      ],
+      "dato": "Cuando llegaron los europeos en 1492, en América vivían millones de personas, organizadas en cientos de pueblos y con cientos de lenguas."
+    },
+    {
+      "t": "¿Cuándo y dónde?",
+      "r": [
+        690,
+        165,
+        620,
+        205
+      ],
+      "intro": "El auge de Mesoamérica ocurrió <b>entre 1500 a.C. y 1521 d.C.</b>, en el sur de México y parte de Centroamérica.",
+      "puntos": [
+        "<b>Mesoamérica</b> significa “América media”. Es una región cultural: un territorio donde varios pueblos compartían rasgos parecidos.",
+        "Su territorio abarcaba también el <b>centro de México</b> (ahí estaban Teotihuacán y Tenochtitlán) y parte de Centroamérica: Guatemala, Belice, El Salvador y Honduras.",
+        "Terminó en <b>1521</b>, con la caída de Tenochtitlán ante los españoles.",
+        "Compartían el cultivo del <b>maíz</b>, las pirámides, el calendario, la escritura, el juego de pelota y creencias religiosas parecidas."
+      ],
+      "dato": "Al norte de Mesoamérica estaba Aridoamérica, una zona más seca donde vivían pueblos nómadas."
+    },
+    {
+      "t": "Grandes culturas",
+      "r": [
+        695,
+        375,
+        615,
+        225
+      ],
+      "intro": "Cuatro de las civilizaciones más importantes: <b>olmecas, mayas, teotihuacanos y mexicas</b>.",
+      "puntos": [
+        "<b>Olmecas</b> (1500–400 a.C.): la cultura más antigua; hicieron las cabezas colosales de piedra.",
+        "<b>Mayas</b> (250–900 d.C., época clásica): ciudades como Tikal y Palenque; destacaron en astronomía, escritura y matemáticas.",
+        "<b>Teotihuacanos</b> (100 a.C.–700 d.C.): construyeron la gran ciudad de Teotihuacán, con las pirámides del Sol y de la Luna.",
+        "<b>Mexicas</b> (siglos XIV–XVI): fundaron Tenochtitlán; la caída de su ciudad, en 1521, marca el fin del mundo prehispánico."
+      ],
+      "dato": "Estas culturas no vivieron todas al mismo tiempo: entre los olmecas y los mexicas pasaron casi 3,000 años."
+    },
+    {
+      "t": "Logros destacados",
+      "r": [
+        695,
+        600,
+        615,
+        225
+      ],
+      "intro": "Lograron avances científicos, artísticos y agrícolas que sorprenden hasta hoy.",
+      "puntos": [
+        "<b>Calendario preciso</b>: usaban uno solar de 365 días y uno ritual de 260 días.",
+        "<b>Sistema de escritura</b>: la escritura <b>maya</b> usaba jeroglíficos y fue la más completa de América.",
+        "<b>Arquitectura y urbanismo</b>: pirámides, templos, plazas, calzadas y ciudades planeadas, como Teotihuacán.",
+        "<b>Agricultura intensiva</b>: cultivaban <b>maíz, frijol y calabaza</b> en milpas y en chinampas."
+      ],
+      "dato": "El maíz fue domesticado en México, hace unos 9,000 años, a partir de una planta silvestre llamada teocintle."
+    },
+    {
+      "t": "Factores de su auge",
+      "r": [
+        705,
+        835,
+        605,
+        155
+      ],
+      "intro": "Cuatro razones explican por qué estas civilizaciones <b>crecieron y se desarrollaron</b>.",
+      "puntos": [
+        "<b>Clima favorable para la agricultura</b>: lluvias y tierras fértiles permitieron buenas cosechas y alimentar a mucha gente.",
+        "<b>Organización social y política</b>: gobernantes, sacerdotes, artesanos y campesinos que se repartían el trabajo.",
+        "<b>Intercambio comercial entre pueblos</b>: se intercambiaban jade, obsidiana, cacao y plumas entre regiones lejanas.",
+        "<b>Conocimientos en astronomía y matemáticas</b>: les ayudaron a planear siembras, levantar edificios y llevar el calendario."
+      ],
+      "dato": "Con más comida y más gente, las aldeas crecieron hasta ser ciudades. Teotihuacán llegó a tener más de 100,000 habitantes."
+    },
+    {
+      "t": "En resumen",
+      "r": [
+        5,
+        1018,
+        1300,
+        175
+      ],
+      "intro": "Lo que debes recordar de todo el tema.",
+      "puntos": [
+        "Los primeros pobladores llegaron <b>desde Asia</b> por el Estrecho de Bering hace unos 15,000–20,000 años.",
+        "Se fueron <b>adaptando</b> a distintos ambientes y formando muchos pueblos con culturas diferentes.",
+        "En <b>Mesoamérica</b> surgieron grandes civilizaciones: olmecas, mayas, teotihuacanos y mexicas.",
+        "Dejaron un <b>legado cultural invaluable</b>: calendario, escritura, arquitectura y la agricultura del maíz."
+      ],
+      "dato": "Parte de ese legado sigue en tu mesa: el maíz, el frijol, la calabaza, el chile y el cacao vienen de los pueblos de Mesoamérica."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🧊",
+      "p": "¿Por dónde llegaron los primeros pobladores a América, según la teoría principal?",
+      "o": [
+        "Por el Estrecho de Bering, desde Asia",
+        "Cruzando el océano Atlántico desde Europa",
+        "En barcos desde África",
+        "Desde la Antártida"
+      ],
+      "e": "Llegaron desde Asia por el Estrecho de Bering."
+    },
+    {
+      "i": "❄️",
+      "p": "¿Durante qué periodo ocurrió la migración?",
+      "o": [
+        "Durante la última glaciación",
+        "Durante la Edad Media",
+        "Durante la época colonial",
+        "Durante la Revolución Mexicana"
+      ],
+      "e": "La migración ocurrió durante la última glaciación."
+    },
+    {
+      "i": "⏳",
+      "p": "¿Hace cuánto tiempo ocurrió, aproximadamente?",
+      "o": [
+        "Entre 15,000 y 20,000 años",
+        "Hace 500 años",
+        "Hace 2,000 años",
+        "Hace 2 millones de años"
+      ],
+      "e": "Hace aproximadamente 15,000 a 20,000 años."
+    },
+    {
+      "i": "🌉",
+      "p": "¿Qué continentes conectaba el puente de Bering?",
+      "o": [
+        "Asia y América",
+        "Europa y África",
+        "América y Oceanía",
+        "Asia y Europa"
+      ],
+      "e": "El puente de Bering unía Asia con América."
+    },
+    {
+      "i": "👣",
+      "p": "¿Cómo se desplazaron los primeros pobladores por América?",
+      "o": [
+        "En varias oleadas",
+        "En un solo viaje",
+        "En trenes",
+        "Todos juntos en un solo día"
+      ],
+      "e": "Se desplazaron por América en varias oleadas."
+    },
+    {
+      "i": "🏔️",
+      "p": "¿A qué tuvieron que adaptarse al avanzar?",
+      "o": [
+        "A distintos ambientes",
+        "Siempre al mismo clima",
+        "Únicamente al desierto",
+        "Únicamente al mar"
+      ],
+      "e": "Se fueron adaptando a distintos ambientes."
+    },
+    {
+      "i": "🧭",
+      "p": "¿Hacia dónde avanzaron los grupos, según el mapa de rutas principales?",
+      "o": [
+        "De norte a sur, por todo el continente",
+        "De sur a norte",
+        "Se quedaron todos en Alaska",
+        "Regresaron a Asia"
+      ],
+      "e": "Avanzaron de norte a sur por el continente."
+    },
+    {
+      "i": "🌈",
+      "p": "¿Cuál fue una consecuencia del poblamiento de América?",
+      "o": [
+        "La diversificación de culturas",
+        "La invención de la imprenta",
+        "La llegada de los españoles",
+        "La caída del Imperio romano"
+      ],
+      "e": "Una consecuencia fue la diversificación de culturas."
+    },
+    {
+      "i": "🏜️",
+      "p": "¿A qué entornos se adaptaron los pueblos de América?",
+      "o": [
+        "Selvas, desiertos y montañas",
+        "Solo a las selvas",
+        "Solo a las ciudades",
+        "Solo a las costas"
+      ],
+      "e": "Se adaptaron a selvas, desiertos y montañas."
+    },
+    {
+      "i": "🏙️",
+      "p": "¿Qué se desarrolló en América como resultado de todo este proceso?",
+      "o": [
+        "Sociedades complejas",
+        "Imperios europeos",
+        "Máquinas de vapor",
+        "Bancos modernos"
+      ],
+      "e": "Se desarrollaron sociedades complejas en América."
+    },
+    {
+      "i": "📍",
+      "p": "¿Entre qué años se ubica el auge de Mesoamérica, según la infografía?",
+      "o": [
+        "Entre 1500 a.C. y 1521 d.C.",
+        "Entre 1810 y 1821",
+        "Entre 1876 y 1911",
+        "Entre 1910 y 1920"
+      ],
+      "e": "El auge de Mesoamérica fue entre 1500 a.C. y 1521 d.C."
+    },
+    {
+      "i": "🌎",
+      "p": "¿En qué región se ubica Mesoamérica?",
+      "o": [
+        "En México y parte de Centroamérica",
+        "En el norte de Europa",
+        "Solo en Sudamérica",
+        "En Asia central"
+      ],
+      "e": "Mesoamérica abarcaba México y parte de Centroamérica."
+    },
+    {
+      "i": "🗿",
+      "p": "Según los periodos de la infografía, ¿cuál es la cultura más antigua?",
+      "o": [
+        "Olmecas (1500–400 a.C.)",
+        "Mayas (250–900 d.C.)",
+        "Teotihuacanos (100 a.C.–700 d.C.)",
+        "Mexicas (siglos XIV–XVI)"
+      ],
+      "e": "Los olmecas, de 1500 a 400 a.C."
+    },
+    {
+      "i": "🔭",
+      "p": "¿A qué cultura corresponde el periodo 250–900 d.C.?",
+      "o": [
+        "Mayas",
+        "Olmecas",
+        "Mexicas",
+        "Teotihuacanos"
+      ],
+      "e": "Los mayas: 250–900 d.C."
+    },
+    {
+      "i": "☀️",
+      "p": "¿A qué cultura corresponde el periodo 100 a.C.–700 d.C.?",
+      "o": [
+        "Teotihuacanos",
+        "Mexicas",
+        "Olmecas",
+        "Mayas"
+      ],
+      "e": "Los teotihuacanos: 100 a.C.–700 d.C."
+    },
+    {
+      "i": "🦅",
+      "p": "¿Qué cultura se ubica en los siglos XIV al XVI?",
+      "o": [
+        "Mexicas",
+        "Olmecas",
+        "Teotihuacanos",
+        "Mayas"
+      ],
+      "e": "Los mexicas: siglos XIV–XVI."
+    },
+    {
+      "i": "📆",
+      "p": "¿Cuál es un logro destacado de las civilizaciones de Mesoamérica?",
+      "o": [
+        "Un calendario preciso",
+        "La pólvora",
+        "La imprenta",
+        "La máquina de vapor"
+      ],
+      "e": "Uno de sus logros fue el calendario preciso."
+    },
+    {
+      "i": "✍️",
+      "p": "¿Qué sistema de escritura destaca en la infografía?",
+      "o": [
+        "El maya",
+        "El cuneiforme",
+        "El latino",
+        "El fenicio"
+      ],
+      "e": "Se destaca el sistema de escritura maya."
+    },
+    {
+      "i": "🌽",
+      "p": "¿Qué cultivos formaban parte de la agricultura intensiva?",
+      "o": [
+        "Maíz, frijol y calabaza",
+        "Trigo, arroz y cebada",
+        "Papa, café y té",
+        "Uva, olivo y centeno"
+      ],
+      "e": "Cultivaban maíz, frijol y calabaza."
+    },
+    {
+      "i": "🌦️",
+      "p": "¿Cuál fue un factor del auge de Mesoamérica?",
+      "o": [
+        "Un clima favorable para la agricultura",
+        "El uso de armas de fuego",
+        "La llegada de los españoles",
+        "El ferrocarril"
+      ],
+      "e": "Uno de los factores fue el clima favorable para la agricultura."
+    },
+    {
+      "i": "🤝",
+      "p": "¿Qué otro factor ayudó al auge de estos pueblos?",
+      "o": [
+        "El intercambio comercial entre pueblos",
+        "El aislamiento total",
+        "Las guerras contra Europa",
+        "La imprenta"
+      ],
+      "e": "Otro factor fue el intercambio comercial entre pueblos."
+    },
+    {
+      "i": "🔢",
+      "p": "¿Qué conocimientos ayudaron al desarrollo de Mesoamérica?",
+      "o": [
+        "Astronomía y matemáticas",
+        "Química moderna",
+        "Aviación",
+        "Electricidad"
+      ],
+      "e": "Los conocimientos en astronomía y matemáticas."
+    }
   ]
 },
 {
-  id: 'islam',
-  emoji: '☪️',
-  titulo: 'El Islam',
-  corto: 'Religión · Fe, pilares y prácticas',
-  imagen: 'infografia-islam.jpg',
-  alt: 'Infografía sobre el Islam: qué es, quién es Mahoma, sus creencias, sus 5 pilares, cómo se practica, dónde se practica, datos interesantes y resumen.',
-  porJuego: 10,
-  dim: [1312, 1199],
-  zonas: [
-    {t:'¿Qué es?', r:[18,203,617,225],
-     intro:'El Islam es una religión <b>monoteísta</b>: cree en un solo Dios.',
-     puntos:[
-       'Sus seguidores se llaman <b>musulmanes</b>. “Alá” es la palabra en árabe para decir “Dios”.',
-       'Nació en la <b>península arábiga</b> en el siglo VII, con las enseñanzas del profeta Mahoma.',
-       'Comparte raíces con el judaísmo y el cristianismo: son las tres religiones de <b>Abraham</b>.'],
-     dato:'Los cristianos que hablan árabe también dicen “Alá” para referirse a Dios.'},
-    {t:'¿Quién es Mahoma?', r:[648,203,648,225],
-     intro:'Fue un <b>profeta</b>, no un dios: un hombre elegido para transmitir el mensaje de Dios.',
-     puntos:[
-       'Nació en <b>La Meca</b> hacia el año 570 y trabajó como comerciante.',
-       'A los 40 años, según la tradición, recibió la revelación a través del <b>ángel Gabriel</b>.',
-       'En el año 622 viajó a <b>Medina</b>. Ese viaje se llama <b>Hégira</b> y marca el inicio del calendario islámico.'],
-     dato:'Por respeto, muchos musulmanes evitan dibujar el rostro de Mahoma; la imagen de la infografía es solo ilustrativa.'},
-    {t:'¿Cuáles son sus creencias?', r:[18,440,617,308],
-     intro:'Los musulmanes creen en un solo Dios, sus profetas, el Corán, el Juicio Final y el destino.',
-     puntos:[
-       'Entre los <b>profetas</b> están Adán, Noé, Abraham, Moisés, Jesús y Mahoma. A Jesús lo respetan como profeta, no como hijo de Dios.',
-       'El <b>Corán</b> es su libro sagrado y tiene 114 capítulos llamados <b>suras</b>.',
-       'Creen en el <b>Día del Juicio Final</b> y en el <b>destino</b> (decreto divino).',
-       'La tradición también incluye la creencia en los <b>ángeles</b>.'],
-     dato:'Los musulmanes consideran que el Corán está completo solo en su idioma original, el árabe.'},
-    {t:'Sus 5 pilares', r:[646,440,650,88],
-     intro:'Son las <b>prácticas fundamentales</b> que todo musulmán procura cumplir.',
-     puntos:[
-       'Son cinco: la <b>profesión de fe</b>, la <b>oración</b>, la <b>caridad</b>, el <b>ayuno</b> y la <b>peregrinación</b>.',
-       'Se llaman “pilares” porque sostienen la vida religiosa, como columnas sostienen un edificio.',
-       'Toca cada símbolo de la infografía para conocerlos uno por uno.'],
-     dato:'En árabe se llaman “Arkan al-Islam”.'},
-    {t:'Profesión de fe (Shahada)', r:[650,532,118,213],
-     intro:'Es declarar la fe: <b>“No hay más dios que Dios, y Mahoma es su mensajero”</b>.',
-     puntos:[
-       'Es el primer pilar y el más importante.',
-       'Quien la dice con sinceridad se considera musulmán.',
-       'Se repite en las oraciones y se susurra al oído de los recién nacidos.'],
-     dato:'El dedo índice levantado de la imagen simboliza la unidad de Dios.'},
-    {t:'Oración (Salah)', r:[780,532,118,213],
-     intro:'Los musulmanes oran <b>cinco veces al día</b>, mirando hacia La Meca.',
-     puntos:[
-       'Los momentos son: al amanecer, mediodía, tarde, atardecer y noche.',
-       'Antes de orar se hace una limpieza con agua llamada <b>ablución</b>.',
-       'Se ora sobre una <b>alfombra</b> y los viernes se reúnen en la <b>mezquita</b>.'],
-     dato:'La dirección hacia La Meca se llama <b>quibla</b>.'},
-    {t:'Caridad (Zakat)', r:[910,532,118,213],
-     intro:'Es dar una parte de los ahorros a las personas que más lo necesitan.',
-     puntos:[
-       'Se da cada año, normalmente <b>el 2.5 %</b> de los ahorros, por quien puede hacerlo.',
-       'Ayuda a pobres, viajeros necesitados y personas con deudas.',
-       'Enseña que la riqueza debe compartirse.'],
-     dato:'“Zakat” significa “purificación”: dar purifica el corazón y los bienes.'},
-    {t:'Ayuno (Sawm)', r:[1040,532,118,213],
-     intro:'Durante el mes de <b>Ramadán</b> no se come ni se bebe desde el amanecer hasta el atardecer.',
-     puntos:[
-       'Ramadán es el <b>noveno mes</b> del calendario lunar islámico.',
-       'Están exentos los niños, enfermos, embarazadas y viajeros.',
-       'Al terminar se celebra la fiesta del <b>Eid al-Fitr</b>, con comida en familia.'],
-     dato:'Como el calendario es lunar, Ramadán cambia de fechas cada año.'},
-    {t:'Peregrinación a La Meca (Hajj)', r:[1170,532,120,213],
-     intro:'Todo musulmán que pueda debe viajar a <b>La Meca</b> al menos una vez en la vida.',
-     puntos:[
-       'Se realiza en un mes específico del año lunar.',
-       'Los peregrinos rodean la <b>Kaaba</b>, el cubo negro de la imagen, hacia la que oran todos los musulmanes.',
-       'Millones de personas de todo el mundo se reúnen vestidas de manera sencilla.'],
-     dato:'La Meca está en Arabia Saudita. Solo los musulmanes pueden entrar a la ciudad.'},
-    {t:'¿Cómo es su práctica?', r:[18,760,757,232],
-     intro:'Se vive a diario: oración, ayuno, caridad y una vida <b>justa y solidaria</b>.',
-     puntos:[
-       'Oran cinco veces al día hacia La Meca y ayunan en Ramadán.',
-       'Siguen reglas de alimentación: la comida permitida se llama <b>halal</b> (no comen cerdo ni beben alcohol).',
-       'El día de reunión es el <b>viernes</b>, en la mezquita.'],
-     dato:'Las mezquitas se decoran con caligrafía y figuras geométricas, no con imágenes de personas.'},
-    {t:'¿Dónde se practica?', r:[790,760,506,232],
-     intro:'Se practica en <b>muchos países del mundo</b>, no solo en Medio Oriente.',
-     puntos:[
-       'Nació en Arabia, pero hoy la mayoría de los musulmanes vive en <b>Asia</b>.',
-       'El país con más musulmanes es <b>Indonesia</b>; también hay muchos en Pakistán, India y Bangladesh.',
-       'Hay comunidades en África, Europa y América, incluido México.'],
-     dato:'Solo alrededor de 1 de cada 5 musulmanes es de origen árabe.'},
-    {t:'Datos interesantes', r:[18,1004,650,164],
-     intro:'Tres datos que ayudan a entender el Islam.',
-     puntos:[
-       'Es la <b>segunda religión</b> con más seguidores del mundo, después del cristianismo.',
-       'El Corán fue revelado en <b>árabe</b>.',
-       '“Islam” significa <b>“sumisión a Dios”</b>; viene de una raíz relacionada con la palabra “paz”.'],
-     dato:'Muchas palabras del español vienen del árabe: aceite, azúcar, alcalde y ojalá.'},
-    {t:'En resumen', r:[682,1004,614,164],
-     intro:'El Islam invita a creer en un solo Dios, practicar el bien y vivir con respeto hacia los demás.',
-     puntos:[
-       'Tiene <b>cinco pilares</b> que guían su práctica.',
-       'Su mensaje destaca la fe, la comunidad y la ayuda a los necesitados.',
-       'Conocerlo nos ayuda a convivir con respeto en un mundo diverso.'],
-     dato:'Entre 711 y 1492, gran parte de España fue Al-Ándalus, de cultura islámica. Ese mismo año, 1492, llegó Colón a América.'}
+  "id": "nueva-espana",
+  "emoji": "⛪",
+  "titulo": "La Nueva España",
+  "corto": "Época colonial · 1521–1821",
+  "imagen": "infografia-nueva-espana.jpg",
+  "alt": "Infografía de la Nueva España: qué fue, cuándo y cómo surgió, territorio, organización, sociedad, economía, aportes y legado de la época colonial.",
+  "porJuego": 10,
+  "dim": [
+    1224,
+    1285
   ],
-  preguntas: [
-    {i:'☝️', p:'¿En cuántos dioses creen los musulmanes?', o:['En uno solo','En dos','En tres','En muchos'], e:'El Islam es monoteísta: cree en un solo Dios.'},
-    {i:'📖', p:'¿Cómo se llama el libro sagrado del Islam?', o:['El Corán','La Biblia','La Torá','Los Vedas'], e:'El Corán, revelado en árabe.'},
-    {i:'👼', p:'¿A través de qué ángel recibió Mahoma la revelación?', o:['Gabriel','Miguel','Rafael','Uriel'], e:'Fue el ángel Gabriel.'},
-    {i:'🧔', p:'¿Quién fue Mahoma?', o:['Un profeta','Un dios','Un rey de Egipto','Un navegante'], e:'Mahoma fue un profeta, no un dios.'},
-    {i:'🔢', p:'¿Cuántos pilares tiene el Islam?', o:['5','3','7','10'], e:'Son 5 pilares.'},
-    {i:'🕌', p:'¿Cuántas veces al día oran los musulmanes?', o:['5 veces','1 vez','3 veces','7 veces'], e:'Oran 5 veces al día (Salah).'},
-    {i:'🌙', p:'¿Qué mes dedican los musulmanes al ayuno?', o:['Ramadán','Enero','Diciembre','Hajj'], e:'Ayunan en el mes de Ramadán (Sawm).'},
-    {i:'🕋', p:'¿Hacia qué ciudad se dirigen cuando oran?', o:['La Meca','Jerusalén','El Cairo','Roma'], e:'Oran en dirección a La Meca.'},
-    {i:'❤️', p:'¿Cómo se llama el pilar de la caridad?', o:['Zakat','Shahada','Hajj','Sawm'], e:'La caridad es el Zakat.'},
-    {i:'🧳', p:'¿Cómo se llama la peregrinación a La Meca?', o:['Hajj','Zakat','Salah','Sawm'], e:'La peregrinación a La Meca es el Hajj.'},
-    {i:'🗣️', p:'¿Qué significa la palabra “Islam”?', o:['Sumisión a Dios','Libro sagrado','Ciudad santa','Profeta'], e:'“Islam” significa “sumisión a Dios”.'},
-    {i:'🌍', p:'¿En qué idioma fue revelado el Corán?', o:['Árabe','Hebreo','Latín','Griego'], e:'El Corán fue revelado en árabe.'},
-    {i:'📊', p:'¿Qué lugar ocupa el Islam entre las religiones más practicadas?', o:['Segundo','Primero','Tercero','Quinto'], e:'Es la segunda religión más practicada del mundo.'},
-    {i:'👆', p:'¿Cuál es el pilar que consiste en declarar la fe?', o:['Shahada','Zakat','Hajj','Salah'], e:'Es la profesión de fe (Shahada).'}
+  "zonas": [
+    {
+      "t": "¿Qué fue?",
+      "r": [
+        10,
+        222,
+        605,
+        232
+      ],
+      "intro": "Fue el territorio que España <b>conquistó y colonizó</b> en América, sobre todo en Mesoamérica, entre los siglos XVI y XVIII.",
+      "puntos": [
+        "Su nombre oficial era <b>Virreinato de la Nueva España</b>. Su capital fue la <b>Ciudad de México</b>, construida sobre las ruinas de Tenochtitlán.",
+        "Estaba bajo el mando del <b>rey de España</b>, que gobernaba a distancia con ayuda de un virrey.",
+        "Duró unos <b>300 años</b>: de 1521 hasta 1821, cuando se consumó la Independencia.",
+        "Fue una de las colonias <b>más ricas</b> del Imperio Español, por su minería y su comercio."
+      ],
+      "dato": "El primer virrey fue Antonio de Mendoza, en 1535. Durante la colonia gobernaron decenas de virreyes."
+    },
+    {
+      "t": "¿Cuándo y cómo surgió?",
+      "r": [
+        635,
+        222,
+        583,
+        232
+      ],
+      "intro": "Inició en <b>1521</b>, tras la caída de Tenochtitlán, y se organizó como una colonia del Imperio Español.",
+      "puntos": [
+        "El <b>13 de agosto de 1521</b> cayó Tenochtitlán, la capital mexica, después de un sitio de más de dos meses.",
+        "<b>Hernán Cortés</b> logró la victoria con la ayuda de miles de aliados indígenas, sobre todo <b>tlaxcaltecas</b>, que querían liberarse del dominio mexica.",
+        "Las enfermedades traídas de Europa, como la <b>viruela</b>, debilitaron a la población indígena.",
+        "En 1535 se creó el <b>Virreinato</b>, con su primer virrey."
+      ],
+      "dato": "Tras la conquista, Tenochtitlán fue reconstruida como Ciudad de México. Hoy las ruinas del Templo Mayor están junto a la Catedral Metropolitana."
+    },
+    {
+      "t": "Territorio",
+      "r": [
+        10,
+        462,
+        650,
+        306
+      ],
+      "intro": "Comprendía <b>gran parte de México</b> y regiones vecinas, de Centroamérica al norte de lo que hoy es Estados Unidos.",
+      "puntos": [
+        "Incluía el actual México, <b>Guatemala</b> y otras zonas de Centroamérica.",
+        "Al norte llegaba a regiones que hoy son parte de Estados Unidos, como <b>Texas, Nuevo México, Arizona y California</b>.",
+        "Desde el puerto de <b>Acapulco</b> salía el galeón hacia <b>Filipinas</b>, que también se gobernaba desde la Nueva España.",
+        "Su extensión era mucho mayor que la del México actual."
+      ],
+      "dato": "La “Nao de China” cruzaba el Pacífico entre Manila y Acapulco: traía seda y porcelana de Asia y llevaba plata de América."
+    },
+    {
+      "t": "Organización",
+      "r": [
+        670,
+        458,
+        548,
+        312
+      ],
+      "intro": "Se dividió en <b>virreinato, audiencias y parroquias</b>, cada uno con una función distinta.",
+      "puntos": [
+        "<b>Virreinato</b>: gobernado por un <b>virrey</b>, que representaba al rey de España y era la máxima autoridad en la colonia.",
+        "<b>Audiencias</b>: tribunales que <b>impartían justicia</b>, como la Real Audiencia de México y la de Guadalajara.",
+        "<b>Parroquias</b>: iglesias que <b>atendían lo religioso</b>: bautizos, bodas y entierros.",
+        "También había <b>ayuntamientos</b> o cabildos, que gobernaban las ciudades."
+      ],
+      "dato": "Los virreyes vivían en el Palacio Virreinal, hoy Palacio Nacional, en el Zócalo de la Ciudad de México."
+    },
+    {
+      "t": "Sociedad",
+      "r": [
+        10,
+        775,
+        655,
+        275
+      ],
+      "intro": "Estaba <b>jerarquizada</b>: según su origen, cada grupo tenía más o menos derechos y privilegios.",
+      "puntos": [
+        "<b>Españoles</b>: los <b>peninsulares</b>, nacidos en España, ocupaban los cargos más altos; los <b>criollos</b>, hijos de españoles nacidos en América, tenían riqueza pero menos poder político.",
+        "<b>Indígenas</b>: eran gran parte de la población; pagaban tributo y muchos realizaban trabajo forzado.",
+        "<b>Afrodescendientes</b>: personas traídas de África como esclavizadas; muchas lograron su libertad y aportaron su trabajo, música y comida.",
+        "<b>Mestizos</b>: hijos de españoles e indígenas; su número creció con el tiempo."
+      ],
+      "dato": "Gaspar Yanga, un hombre esclavizado que se rebeló, encabezó un pueblo de libertos en Veracruz. Hoy el municipio lleva su nombre."
+    },
+    {
+      "t": "Economía",
+      "r": [
+        678,
+        778,
+        540,
+        272
+      ],
+      "intro": "Se basó en la <b>minería, la agricultura y el comercio</b>.",
+      "puntos": [
+        "<b>Minería</b>: se extraían <b>plata y oro</b> en lugares como Zacatecas, Guanajuato y Taxco. La plata fue la mayor riqueza de la colonia.",
+        "<b>Agricultura</b>: se sembraba maíz y llegaron nuevos cultivos, como el <b>trigo</b> y la <b>caña de azúcar</b>, en grandes haciendas.",
+        "<b>Comercio</b>: los productos viajaban por el puerto de <b>Veracruz</b> hacia España y por <b>Acapulco</b> hacia Asia.",
+        "Se cobraban <b>impuestos</b> y buena parte de la riqueza se enviaba a España."
+      ],
+      "dato": "El peso de plata, acuñado en la Casa de Moneda de la Ciudad de México, fue una de las monedas más usadas del mundo en esa época."
+    },
+    {
+      "t": "Aportes",
+      "r": [
+        10,
+        1058,
+        640,
+        217
+      ],
+      "intro": "La Nueva España dejó <b>mezcla cultural, arquitectura, lengua y gastronomía</b>.",
+      "puntos": [
+        "<b>Mezcla cultural</b>: de la unión de lo español y lo indígena (y también lo africano) nació el <b>mestizaje</b>, base de la cultura mexicana.",
+        "<b>Arquitectura</b>: se construyeron <b>iglesias, conventos y ciudades</b>, como Puebla, Oaxaca y Guanajuato.",
+        "<b>Lengua</b>: el <b>español</b> se volvió el idioma común y se enriqueció con palabras del náhuatl, como chocolate, tomate o aguacate.",
+        "<b>Gastronomía</b>: se mezclaron el maíz, el chile y el cacao con el trigo, el arroz, la carne de res y de cerdo, y el queso."
+      ],
+      "dato": "En 1539 llegó la primera imprenta de América a la Ciudad de México, y en 1551 se fundó la Real y Pontificia Universidad de México."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        660,
+        1065,
+        560,
+        212
+      ],
+      "intro": "Dejó una <b>profunda huella</b> en la historia de México: su cultura, idioma, tradiciones y arquitectura.",
+      "puntos": [
+        "Hablamos <b>español</b>, el idioma que llegó con la colonia.",
+        "Muchas de nuestras <b>tradiciones y fiestas</b> son una mezcla de lo indígena y lo español.",
+        "Ciudades como <b>Puebla, Oaxaca, Guanajuato y Morelia</b> conservan su arquitectura colonial y son Patrimonio Mundial.",
+        "La desigualdad entre los grupos sociales fue una de las causas que después llevaron a la <b>Independencia</b>."
+      ],
+      "dato": "El calendario de piedra que aparece en la imagen es la Piedra del Sol. Fue descubierta en 1790 bajo la Plaza Mayor y hoy está en el Museo Nacional de Antropología."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🏰",
+      "p": "¿Qué fue la Nueva España?",
+      "o": [
+        "El territorio que España conquistó y colonizó en América, principalmente en Mesoamérica",
+        "Un país que se formó en Europa",
+        "La capital del Imperio Mexica",
+        "Un barco de la expedición de Colón"
+      ],
+      "e": "Fue el territorio que España conquistó y colonizó en América."
+    },
+    {
+      "i": "📅",
+      "p": "¿Durante qué siglos existió, según la infografía?",
+      "o": [
+        "Del siglo XVI al XVIII",
+        "Del siglo X al XII",
+        "Solo en el siglo XV",
+        "Del siglo XIX al XXI"
+      ],
+      "e": "Según la infografía, durante los siglos XVI al XVIII (terminó en 1821)."
+    },
+    {
+      "i": "🗓️",
+      "p": "¿En qué año inició la Nueva España?",
+      "o": [
+        "1521",
+        "1492",
+        "1810",
+        "1910"
+      ],
+      "e": "Inició en 1521."
+    },
+    {
+      "i": "⚔️",
+      "p": "¿Qué hecho marcó el inicio de la Nueva España?",
+      "o": [
+        "La caída de Tenochtitlán",
+        "La Independencia de México",
+        "La llegada de Colón",
+        "La Revolución Mexicana"
+      ],
+      "e": "Inició tras la caída de Tenochtitlán."
+    },
+    {
+      "i": "👑",
+      "p": "¿De qué imperio fue colonia?",
+      "o": [
+        "Del Imperio Español",
+        "Del Imperio Portugués",
+        "Del Imperio Británico",
+        "Del Imperio Mexica"
+      ],
+      "e": "Se organizó como colonia del Imperio Español."
+    },
+    {
+      "i": "🗺️",
+      "p": "¿Qué territorio comprendía la Nueva España?",
+      "o": [
+        "Gran parte de México y regiones vecinas, como Guatemala y el norte de lo que hoy es Estados Unidos",
+        "Solo el Valle de México",
+        "Todo Sudamérica",
+        "Solo la península de Yucatán"
+      ],
+      "e": "Comprendía gran parte de México y regiones vecinas."
+    },
+    {
+      "i": "🎩",
+      "p": "¿Cómo se llamaba la división gobernada por un virrey?",
+      "o": [
+        "Virreinato",
+        "Audiencia",
+        "Parroquia",
+        "Imperio"
+      ],
+      "e": "El virreinato era gobernado por un virrey."
+    },
+    {
+      "i": "⚖️",
+      "p": "¿Qué función tenían las audiencias?",
+      "o": [
+        "Impartir justicia",
+        "Atender lo religioso",
+        "Gobernar el virreinato",
+        "Recoger las cosechas"
+      ],
+      "e": "Las audiencias impartían justicia."
+    },
+    {
+      "i": "⛪",
+      "p": "¿Qué función tenían las parroquias?",
+      "o": [
+        "Atender lo religioso",
+        "Impartir justicia",
+        "Cobrar los impuestos",
+        "Defender el territorio"
+      ],
+      "e": "Las parroquias atendían lo religioso."
+    },
+    {
+      "i": "🧑‍🤝‍🧑",
+      "p": "¿Cómo estaba organizada la sociedad de la Nueva España?",
+      "o": [
+        "Estaba jerarquizada",
+        "Todos tenían los mismos derechos",
+        "No tenía ninguna organización",
+        "Estaba dividida solo por regiones"
+      ],
+      "e": "La sociedad estaba jerarquizada."
+    },
+    {
+      "i": "🌍",
+      "p": "¿Qué grupos formaban la sociedad, según la infografía?",
+      "o": [
+        "Españoles, indígenas, afrodescendientes y mestizos",
+        "Solo españoles e ingleses",
+        "Solo indígenas y mestizos",
+        "Romanos y griegos"
+      ],
+      "e": "Españoles (peninsulares y criollos), indígenas, afrodescendientes y mestizos."
+    },
+    {
+      "i": "⛏️",
+      "p": "¿Qué metales se extraían en la minería?",
+      "o": [
+        "Plata y oro",
+        "Hierro y cobre",
+        "Aluminio y níquel",
+        "Plomo y estaño"
+      ],
+      "e": "La minería se basaba en plata y oro."
+    },
+    {
+      "i": "🌾",
+      "p": "¿Qué productos agrícolas se mencionan?",
+      "o": [
+        "Maíz, trigo y caña de azúcar",
+        "Arroz, té y soya",
+        "Papa, café y vainilla",
+        "Uvas, olivo y cebada"
+      ],
+      "e": "Maíz, trigo y caña de azúcar."
+    },
+    {
+      "i": "🚢",
+      "p": "¿Cuál era una de las bases de la economía?",
+      "o": [
+        "El comercio",
+        "La pesca de ballenas",
+        "La industria de automóviles",
+        "El turismo"
+      ],
+      "e": "La economía se basó en minería, agricultura y comercio."
+    },
+    {
+      "i": "🎨",
+      "p": "¿Cuál fue uno de los aportes de la Nueva España?",
+      "o": [
+        "La mezcla cultural española e indígena",
+        "Las pirámides mesoamericanas",
+        "El calendario maya",
+        "La escritura cuneiforme"
+      ],
+      "e": "La mezcla cultural española e indígena."
+    },
+    {
+      "i": "🏛️",
+      "p": "¿Qué construcciones se mencionan como aporte arquitectónico?",
+      "o": [
+        "Iglesias y ciudades",
+        "Zigurats",
+        "La Gran Muralla",
+        "Rascacielos"
+      ],
+      "e": "Iglesias y ciudades."
+    },
+    {
+      "i": "🗣️",
+      "p": "¿Qué lengua llegó con la colonización?",
+      "o": [
+        "El español",
+        "El inglés",
+        "El francés",
+        "El latín"
+      ],
+      "e": "El español."
+    },
+    {
+      "i": "🌮",
+      "p": "¿Cuál de estos es un aporte de la Nueva España?",
+      "o": [
+        "La gastronomía",
+        "La energía nuclear",
+        "El internet",
+        "Los aviones"
+      ],
+      "e": "La gastronomía es uno de sus aportes."
+    },
+    {
+      "i": "🌟",
+      "p": "¿Qué dejó la Nueva España en la historia de México?",
+      "o": [
+        "Una profunda huella en su cultura, idioma, tradiciones y arquitectura",
+        "Nada, desapareció por completo",
+        "Solo ruinas",
+        "Solo monedas de plata"
+      ],
+      "e": "Dejó una profunda huella en la historia de México."
+    }
+  ]
+},
+{
+  "id": "independencia",
+  "emoji": "🔔",
+  "titulo": "La Independencia de México",
+  "corto": "1810–1821 · El Grito de Dolores",
+  "imagen": "infografia-independencia.jpg",
+  "alt": "Infografía de la Independencia de México: qué fue, cuándo y dónde, principales personajes, causas, desarrollo, consecuencias e importancia.",
+  "porJuego": 10,
+  "dim": [
+    1312,
+    1199
+  ],
+  "zonas": [
+    {
+      "t": "¿Qué fue?",
+      "r": [
+        10,
+        178,
+        675,
+        265
+      ],
+      "intro": "Un <b>movimiento social y armado</b> que terminó con el dominio español y dio origen a <b>México como país independiente</b>.",
+      "puntos": [
+        "La lucha duró <b>11 años</b>, de 1810 a 1821.",
+        "Participaron personas de distintos grupos: criollos, mestizos, indígenas y afrodescendientes.",
+        "La <b>campana</b> de la imagen es símbolo del <b>Grito de Dolores</b>: se tocó para llamar a la gente del pueblo a levantarse.",
+        "Hoy esa campana se conserva en el <b>Palacio Nacional</b>."
+      ],
+      "dato": "Cada 15 de septiembre por la noche, el presidente de México toca esa campana y da “El Grito” desde el balcón del Palacio Nacional."
+    },
+    {
+      "t": "¿Cuándo y dónde?",
+      "r": [
+        690,
+        215,
+        620,
+        235
+      ],
+      "intro": "Inició el <b>16 de septiembre de 1810</b> y se consumó el <b>27 de septiembre de 1821</b>.",
+      "puntos": [
+        "<b>Inicio</b>: 16 de septiembre de 1810, con el <b>Grito de Dolores</b>, en el pueblo de Dolores (hoy Dolores Hidalgo, Guanajuato).",
+        "<b>Consumación</b>: 27 de septiembre de 1821, cuando el <b>Ejército Trigarante</b> entró a la Ciudad de México.",
+        "Se luchó <b>en todo el territorio de la Nueva España</b>, sobre todo en el Bajío, el centro y el sur.",
+        "Fueron <b>11 años</b> de guerra, con momentos de avance y de retroceso."
+      ],
+      "dato": "El 27 de septiembre de 1821 también fue el cumpleaños de Agustín de Iturbide: cumplía 38 años."
+    },
+    {
+      "t": "Principales personajes",
+      "r": [
+        8,
+        445,
+        770,
+        300
+      ],
+      "intro": "Cinco personajes clave: <b>Hidalgo, Morelos, Allende, Josefa Ortiz de Domínguez e Iturbide</b>.",
+      "puntos": [
+        "<b>Miguel Hidalgo</b>: sacerdote del pueblo de Dolores. Inició la lucha con el Grito y es llamado el <b>Padre de la Patria</b>.",
+        "<b>José María Morelos</b>: sacerdote y gran estratega militar. Convocó el Congreso de Chilpancingo y escribió los <b>Sentimientos de la Nación</b>.",
+        "<b>Ignacio Allende</b>: capitán del ejército que organizó el movimiento y se unió a Hidalgo.",
+        "<b>Josefa Ortiz de Domínguez</b>, “la Corregidora”: avisó a los conspiradores que su plan había sido descubierto.",
+        "<b>Agustín de Iturbide</b>: militar que primero combatió a los insurgentes y después se unió a ellos para consumar la Independencia."
+      ],
+      "dato": "Hidalgo y Allende fueron fusilados en 1811 y Morelos en 1815. Ninguno alcanzó a ver la Independencia."
+    },
+    {
+      "t": "Causas",
+      "r": [
+        775,
+        462,
+        525,
+        285
+      ],
+      "intro": "Hubo causas políticas, económicas y sociales, además de ideas nuevas.",
+      "puntos": [
+        "<b>Descontento por el dominio español</b>: criollos y otros grupos no tenían los mismos derechos que los españoles peninsulares.",
+        "<b>Ideas ilustradas</b> de libertad e igualdad, que llegaron con la Revolución Francesa y la independencia de Estados Unidos.",
+        "<b>Crisis de la monarquía española (1808)</b>: Napoleón invadió España y el rey fue obligado a dejar el trono. Muchos pensaron que la Nueva España podía gobernarse sola.",
+        "<b>Abusos y altos impuestos</b>: se cobraban muchos tributos y buena parte de la riqueza se iba a España."
+      ],
+      "dato": "Se llaman “ideas ilustradas” porque vienen de la Ilustración, un movimiento del siglo XVIII que defendía la razón, la libertad y la igualdad."
+    },
+    {
+      "t": "Desarrollo",
+      "r": [
+        8,
+        755,
+        745,
+        285
+      ],
+      "intro": "La guerra tuvo <b>tres momentos principales</b>.",
+      "puntos": [
+        "<b>1. El Grito de Dolores (1810)</b>: Hidalgo llamó al pueblo a levantarse y marchó con un estandarte de la <b>Virgen de Guadalupe</b>. El movimiento creció en pocas semanas hasta reunir miles de personas.",
+        "<b>2. La lucha continúa con Morelos y otros insurgentes</b> (1811–1815): Morelos ganó batallas en el sur y convocó el Congreso de Chilpancingo, en 1813.",
+        "<b>3. La consumación (1821)</b>: Iturbide y Vicente Guerrero se unieron con el <b>Plan de Iguala</b> y formaron el Ejército Trigarante.",
+        "El Plan de Iguala tenía <b>tres garantías</b>: religión, independencia y unión."
+      ],
+      "dato": "Hidalgo decretó la abolición de la esclavitud en diciembre de 1810, en Guadalajara."
+    },
+    {
+      "t": "Consecuencias",
+      "r": [
+        760,
+        765,
+        545,
+        265
+      ],
+      "intro": "La guerra cambió el rumbo del país.",
+      "puntos": [
+        "<b>Nacimiento de México</b> como país independiente.",
+        "<b>Fin del dominio español</b> después de unos 300 años de colonia.",
+        "<b>Nueva etapa política y social</b>: México tuvo primero un imperio (1822–1823) y después se convirtió en <b>república</b>, con la Constitución de 1824.",
+        "No todo cambió de inmediato: la esclavitud se abolió definitivamente hasta <b>1829</b>, con el presidente Vicente Guerrero."
+      ],
+      "dato": "España reconoció oficialmente la independencia de México hasta 1836, quince años después."
+    },
+    {
+      "t": "Importancia",
+      "r": [
+        60,
+        1030,
+        1190,
+        160
+      ],
+      "intro": "Marcó el fin del colonialismo español y el inicio de la construcción de nuestra identidad como <b>nación libre y soberana</b>.",
+      "puntos": [
+        "<b>Libre</b> significa que los mexicanos dejaron de depender de España.",
+        "<b>Soberana</b> significa que el país se gobierna a sí mismo y toma sus propias decisiones.",
+        "Con el tiempo se fueron formando los <b>símbolos patrios</b>: la bandera, el escudo y el himno.",
+        "Cada 16 de septiembre recordamos esta lucha con desfiles y ceremonias."
+      ],
+      "dato": "Según la tradición, los colores del Ejército Trigarante representaban las tres garantías: blanco (religión), verde (independencia) y rojo (unión)."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🔔",
+      "p": "¿Qué fue la Independencia de México?",
+      "o": [
+        "Un movimiento social y armado que terminó con el dominio español",
+        "Un tratado de comercio con España",
+        "Una guerra contra Estados Unidos",
+        "La conquista de Tenochtitlán"
+      ],
+      "e": "Fue un movimiento social y armado que terminó con el dominio español."
+    },
+    {
+      "i": "📅",
+      "p": "¿Cuándo inició la Independencia?",
+      "o": [
+        "El 16 de septiembre de 1810",
+        "El 5 de mayo de 1862",
+        "El 20 de noviembre de 1910",
+        "El 12 de octubre de 1492"
+      ],
+      "e": "Inició el 16 de septiembre de 1810."
+    },
+    {
+      "i": "🗣️",
+      "p": "¿Con qué hecho inició el movimiento?",
+      "o": [
+        "Con el Grito de Dolores",
+        "Con la caída de Tenochtitlán",
+        "Con el Plan de San Luis",
+        "Con la Constitución de 1917"
+      ],
+      "e": "Inició con el Grito de Dolores."
+    },
+    {
+      "i": "🏁",
+      "p": "¿Cuándo se consumó la Independencia?",
+      "o": [
+        "El 27 de septiembre de 1821",
+        "El 16 de septiembre de 1810",
+        "El 13 de agosto de 1521",
+        "El 5 de febrero de 1917"
+      ],
+      "e": "Se consumó el 27 de septiembre de 1821."
+    },
+    {
+      "i": "🗺️",
+      "p": "¿Dónde se desarrolló el movimiento?",
+      "o": [
+        "En todo el territorio de la Nueva España",
+        "Solo en Oaxaca",
+        "Solo en la Ciudad de México",
+        "En Europa"
+      ],
+      "e": "Se desarrolló en todo el territorio de la Nueva España."
+    },
+    {
+      "i": "⛪",
+      "p": "¿Qué personaje dio el Grito de Dolores?",
+      "o": [
+        "Miguel Hidalgo",
+        "José María Morelos",
+        "Agustín de Iturbide",
+        "Venustiano Carranza"
+      ],
+      "e": "El Grito de Dolores es llamado también el Grito de Hidalgo."
+    },
+    {
+      "i": "✊",
+      "p": "¿Quién continuó la lucha después de Hidalgo?",
+      "o": [
+        "José María Morelos",
+        "Agustín de Iturbide",
+        "Porfirio Díaz",
+        "Venustiano Carranza"
+      ],
+      "e": "La lucha continuó con Morelos y otros insurgentes."
+    },
+    {
+      "i": "🇲🇽",
+      "p": "¿Con qué personaje se consumó la Independencia?",
+      "o": [
+        "Con Agustín de Iturbide",
+        "Con Francisco I. Madero",
+        "Con Hernán Cortés",
+        "Con Porfirio Díaz"
+      ],
+      "e": "La consumación fue con Iturbide, en 1821."
+    },
+    {
+      "i": "👩",
+      "p": "¿Cuál de estos personajes es una mujer?",
+      "o": [
+        "Josefa Ortiz de Domínguez",
+        "Miguel Hidalgo",
+        "Ignacio Allende",
+        "Agustín de Iturbide"
+      ],
+      "e": "Josefa Ortiz de Domínguez es una de las principales personajes."
+    },
+    {
+      "i": "😠",
+      "p": "¿Cuál fue una causa de la Independencia?",
+      "o": [
+        "El descontento por el dominio español",
+        "El descubrimiento de América",
+        "La caída del Porfiriato",
+        "La invención del ferrocarril"
+      ],
+      "e": "Una causa fue el descontento por el dominio español."
+    },
+    {
+      "i": "💡",
+      "p": "¿Qué ideas influyeron en el movimiento?",
+      "o": [
+        "Las ideas ilustradas de libertad e igualdad",
+        "Las ideas de conquista y esclavitud",
+        "Las ideas del Porfiriato",
+        "Las ideas del Imperio romano"
+      ],
+      "e": "Influyeron las ideas ilustradas de libertad e igualdad."
+    },
+    {
+      "i": "👑",
+      "p": "¿Qué crisis ocurrió en 1808?",
+      "o": [
+        "La crisis de la monarquía española",
+        "La caída de Porfirio Díaz",
+        "La llegada de Cortés",
+        "El Grito de Dolores"
+      ],
+      "e": "En 1808 ocurrió la crisis de la monarquía española."
+    },
+    {
+      "i": "💰",
+      "p": "¿Cuál de estos también fue una causa?",
+      "o": [
+        "Los abusos y los altos impuestos",
+        "La falta de contacto con Europa",
+        "La democracia",
+        "La abundancia de tierras para campesinos"
+      ],
+      "e": "Los abusos y los altos impuestos."
+    },
+    {
+      "i": "1️⃣",
+      "p": "¿Cuál fue el primer momento del desarrollo?",
+      "o": [
+        "El Grito de Dolores (1810)",
+        "La consumación (1821)",
+        "La lucha con Morelos",
+        "La Constitución de 1824"
+      ],
+      "e": "El primer momento fue el Grito de Dolores, en 1810."
+    },
+    {
+      "i": "🌅",
+      "p": "¿Cuál fue una consecuencia de la Independencia?",
+      "o": [
+        "El nacimiento de México como país independiente",
+        "El inicio de la Colonia",
+        "La llegada de los españoles",
+        "El inicio del Porfiriato"
+      ],
+      "e": "El nacimiento de México como país independiente."
+    },
+    {
+      "i": "🔚",
+      "p": "¿Qué terminó con la Independencia?",
+      "o": [
+        "El dominio español",
+        "La época prehispánica",
+        "La dictadura de Díaz",
+        "El Imperio romano"
+      ],
+      "e": "Terminó el dominio español."
+    },
+    {
+      "i": "📜",
+      "p": "¿Por qué es importante la Independencia?",
+      "o": [
+        "Marcó el fin del colonialismo español y el inicio de nuestra identidad como nación libre y soberana",
+        "Marcó el inicio de la expansión europea",
+        "Marcó la llegada de los primeros pobladores",
+        "Marcó el inicio de una dictadura"
+      ],
+      "e": "Marcó el fin del colonialismo español y el inicio de la construcción de nuestra identidad."
+    },
+    {
+      "i": "🖼️",
+      "p": "¿Qué imagen religiosa lleva el estandarte de Hidalgo en la infografía?",
+      "o": [
+        "La Virgen de Guadalupe",
+        "San Judas Tadeo",
+        "Santa Rosa",
+        "La Virgen del Carmen"
+      ],
+      "e": "El estandarte lleva la imagen de la Virgen de Guadalupe."
+    },
+    {
+      "i": "🛎️",
+      "p": "¿Qué objeto aparece junto a “¿Qué fue?”?",
+      "o": [
+        "Una campana",
+        "Un cañón",
+        "Un reloj",
+        "Una pluma"
+      ],
+      "e": "Aparece una campana, símbolo del Grito de Dolores."
+    }
+  ]
+},
+{
+  "id": "porfiriato",
+  "emoji": "🚂",
+  "titulo": "El Porfiriato",
+  "corto": "1876–1911 · Porfirio Díaz",
+  "imagen": "infografia-porfiriato.jpg",
+  "alt": "Infografía del Porfiriato (1876–1911): qué fue, cuándo y dónde, Porfirio Díaz, características, aspectos importantes, consecuencias y legado.",
+  "porJuego": 10,
+  "dim": [
+    1312,
+    1199
+  ],
+  "zonas": [
+    {
+      "t": "¿Qué fue?",
+      "r": [
+        8,
+        245,
+        462,
+        285
+      ],
+      "intro": "El periodo en que <b>Porfirio Díaz</b> gobernó México, con estabilidad política, crecimiento económico y <b>fuerte represión</b>.",
+      "puntos": [
+        "Díaz llegó al poder en 1876, tras una rebelión apoyada en el <b>Plan de Tuxtepec</b>.",
+        "De 1880 a 1884 gobernó su aliado Manuel González; Díaz volvió a la presidencia en 1884 y ya no la dejó hasta 1911.",
+        "Su gobierno buscaba <b>“orden y progreso”</b>: mantener la paz para poder modernizar el país.",
+        "Se reeligió una y otra vez, aunque había llegado al poder pidiendo la <b>no reelección</b>."
+      ],
+      "dato": "Fue uno de los gobiernos más largos de la historia de México: más de tres décadas."
+    },
+    {
+      "t": "¿Cuándo y dónde?",
+      "r": [
+        825,
+        262,
+        482,
+        262
+      ],
+      "intro": "Periodo: <b>1876–1911</b>, en <b>todo México</b>, bajo el gobierno de Porfirio Díaz.",
+      "puntos": [
+        "<b>1876</b>: Díaz toma el poder con el Plan de Tuxtepec.",
+        "<b>1884–1911</b>: gobierna de forma continua, con reelecciones.",
+        "<b>1910</b>: se celebra el <b>Centenario de la Independencia</b> con grandes fiestas.",
+        "<b>1911</b>: Díaz renuncia y sale del país, al triunfar el movimiento de Madero."
+      ],
+      "dato": "Díaz salió de Veracruz en el barco Ypiranga, rumbo a Francia, en mayo de 1911. Murió en París en 1915."
+    },
+    {
+      "t": "Porfirio Díaz",
+      "r": [
+        470,
+        215,
+        355,
+        330
+      ],
+      "intro": "Militar y político oaxaqueño que gobernó México por más de <b>30 años</b>.",
+      "puntos": [
+        "Nació en <b>Oaxaca</b> en 1830. Fue un militar destacado y combatió a los franceses, entre otras batallas en la de Puebla (5 de mayo de 1862) y en la toma de Puebla (2 de abril de 1867).",
+        "Como presidente, protegió a los hacendados, a los empresarios y a los inversionistas extranjeros.",
+        "Controlaba a gobernadores y jefes políticos; a quienes se oponían los reprimía con el ejército y los <b>rurales</b>.",
+        "Se fue en 1911 y murió en el exilio, en <b>París</b>, en 1915."
+      ],
+      "dato": "En 1908 Francisco I. Madero publicó el libro “La sucesión presidencial en 1910”, que ayudó a organizar la oposición a Díaz."
+    },
+    {
+      "t": "Características",
+      "r": [
+        5,
+        550,
+        620,
+        310
+      ],
+      "intro": "Cinco rasgos describen al Porfiriato.",
+      "puntos": [
+        "<b>Paz y orden (aparente)</b>: terminaron las guerras civiles, pero el orden se mantenía con <b>represión</b>.",
+        "<b>Crecimiento económico y modernización</b>: ferrocarriles, minas, industria y comercio.",
+        "<b>Gran influencia de extranjeros</b>: empresas de Estados Unidos, Inglaterra y Francia eran dueñas de minas, ferrocarriles y petróleo.",
+        "<b>Autoritarismo y represión</b>: no había libertad de prensa ni elecciones limpias.",
+        "<b>Desigualdad social</b>: la riqueza se concentraba en muy pocas personas."
+      ],
+      "dato": "Un grupo de asesores de Díaz, llamados “los científicos”, creía que el país progresaría con ciencia, orden y capital extranjero."
+    },
+    {
+      "t": "Aspectos importantes",
+      "r": [
+        795,
+        545,
+        512,
+        320
+      ],
+      "intro": "El Porfiriato tuvo <b>luces y sombras</b>: modernización por un lado, injusticia por otro.",
+      "puntos": [
+        "<b>Modernización</b>: las vías del ferrocarril pasaron de unos 600 km a cerca de <b>19,000 km</b>; también llegaron el telégrafo, el teléfono y la luz eléctrica.",
+        "<b>Concentración de tierras en pocas manos</b>: muchos pueblos perdieron sus tierras, que pasaron a grandes haciendas.",
+        "<b>Explotación de campesinos y obreros</b>: trabajaban muchas horas por salarios muy bajos; muchos peones vivían endeudados por la <b>tienda de raya</b>.",
+        "<b>Control político mediante fraude y fuerza</b>: las huelgas de <b>Cananea</b> (1906) y <b>Río Blanco</b> (1907) fueron reprimidas."
+      ],
+      "dato": "En esa época se construyeron obras que hoy son símbolo de la Ciudad de México, como el Palacio de Bellas Artes (iniciado en 1904) y el Ángel de la Independencia (inaugurado en 1910)."
+    },
+    {
+      "t": "Consecuencias",
+      "r": [
+        5,
+        870,
+        690,
+        305
+      ],
+      "intro": "Las injusticias acumuladas llevaron a la <b>Revolución Mexicana</b>.",
+      "puntos": [
+        "<b>Descontento social</b> y crecimiento del movimiento revolucionario.",
+        "<b>Desigualdad económica</b>: unos pocos eran muy ricos y la mayoría vivía en la pobreza.",
+        "En 1910, <b>Francisco I. Madero</b> convocó a levantarse en armas con el Plan de San Luis, para el 20 de noviembre.",
+        "<b>Fin del Porfiriato en 1911</b>: Díaz renunció en mayo y salió del país."
+      ],
+      "dato": "Madero pedía “Sufragio efectivo, no reelección”: que el voto valiera y que el presidente no pudiera reelegirse."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        692,
+        875,
+        615,
+        310
+      ],
+      "intro": "Dejó <b>avances importantes</b>, pero también una <b>profunda desigualdad</b>.",
+      "puntos": [
+        "<b>Avances en infraestructura y economía</b>: ferrocarriles, puertos, telégrafos y edificios públicos.",
+        "<b>Desigualdad social</b>: mientras unos vivían con lujos, la mayoría del pueblo tenía hambre y pocos derechos.",
+        "<b>Sentó las bases de la Revolución Mexicana</b>: la injusticia hizo que muchos exigieran un cambio.",
+        "Por eso se dice que el Porfiriato tuvo <b>“luces y sombras”</b>."
+      ],
+      "dato": "En 1910 la mayoría de los campesinos no tenía tierra propia: casi toda estaba en manos de unas cuantas haciendas."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🎩",
+      "p": "¿Quién gobernó México durante el Porfiriato?",
+      "o": [
+        "Porfirio Díaz",
+        "Benito Juárez",
+        "Francisco I. Madero",
+        "Agustín de Iturbide"
+      ],
+      "e": "Porfirio Díaz."
+    },
+    {
+      "i": "📅",
+      "p": "¿Qué periodo abarca el Porfiriato?",
+      "o": [
+        "1876–1911",
+        "1810–1821",
+        "1910–1920",
+        "1521–1821"
+      ],
+      "e": "El Porfiriato fue de 1876 a 1911."
+    },
+    {
+      "i": "🌐",
+      "p": "¿Dónde se desarrolló el Porfiriato?",
+      "o": [
+        "En todo México",
+        "Solo en el norte",
+        "Solo en la capital",
+        "Solo en Oaxaca"
+      ],
+      "e": "En todo México, bajo el gobierno de Díaz."
+    },
+    {
+      "i": "☮️",
+      "p": "¿Qué caracterizó al Porfiriato?",
+      "o": [
+        "Estabilidad política, crecimiento económico y fuerte represión",
+        "Guerras civiles constantes",
+        "Libertad de prensa total",
+        "Pobreza sin crecimiento"
+      ],
+      "e": "Estabilidad política, crecimiento económico y fuerte represión."
+    },
+    {
+      "i": "🕊️",
+      "p": "¿Cómo era la paz y el orden del Porfiriato?",
+      "o": [
+        "Aparente: se mantenía con represión",
+        "Total y sin ningún problema",
+        "No existía",
+        "Se mantenía con elecciones libres"
+      ],
+      "e": "La paz y el orden eran aparentes."
+    },
+    {
+      "i": "🚂",
+      "p": "¿Qué avances de modernización hubo?",
+      "o": [
+        "Ferrocarriles, industrias y obras urbanas",
+        "Solo caballos y carretas",
+        "Pirámides y templos",
+        "Galeones y carabelas"
+      ],
+      "e": "Ferrocarriles, industrias y obras urbanas."
+    },
+    {
+      "i": "🌎",
+      "p": "¿Cuál es una característica del Porfiriato?",
+      "o": [
+        "Gran influencia de extranjeros",
+        "Reparto de tierras a los campesinos",
+        "Libertad política",
+        "Igualdad social"
+      ],
+      "e": "Había gran influencia de extranjeros."
+    },
+    {
+      "i": "🚔",
+      "p": "¿Cómo trataba el gobierno a sus opositores?",
+      "o": [
+        "Con represión",
+        "Con elecciones libres",
+        "Con premios",
+        "Los ignoraba"
+      ],
+      "e": "Con autoritarismo y represión."
+    },
+    {
+      "i": "⚖️",
+      "p": "¿Qué problema social había?",
+      "o": [
+        "Una profunda desigualdad social",
+        "Igualdad de oportunidades",
+        "Falta de ferrocarriles",
+        "Exceso de escuelas"
+      ],
+      "e": "Había desigualdad social."
+    },
+    {
+      "i": "🌾",
+      "p": "¿Qué pasaba con las tierras?",
+      "o": [
+        "Se concentraban en pocas manos",
+        "Se repartían entre los campesinos",
+        "Eran propiedad del pueblo",
+        "Se devolvían a los indígenas"
+      ],
+      "e": "Había concentración de tierras en pocas manos."
+    },
+    {
+      "i": "⛏️",
+      "p": "¿Quiénes eran explotados?",
+      "o": [
+        "Los campesinos y los obreros",
+        "Los hacendados",
+        "Los extranjeros",
+        "Los militares"
+      ],
+      "e": "Había explotación de campesinos y obreros."
+    },
+    {
+      "i": "🗳️",
+      "p": "¿Cómo mantenía Díaz el control político?",
+      "o": [
+        "Mediante fraude y fuerza",
+        "Con elecciones limpias",
+        "Compartiendo el poder",
+        "Con consultas populares"
+      ],
+      "e": "Mediante fraude y fuerza."
+    },
+    {
+      "i": "🔥",
+      "p": "¿Qué consecuencia tuvo el Porfiriato?",
+      "o": [
+        "Descontento social y crecimiento del movimiento revolucionario",
+        "El inicio de la Independencia",
+        "La conquista de México",
+        "La llegada de Colón"
+      ],
+      "e": "Descontento social y crecimiento del movimiento revolucionario."
+    },
+    {
+      "i": "🏁",
+      "p": "¿En qué año terminó el Porfiriato?",
+      "o": [
+        "1911",
+        "1876",
+        "1821",
+        "1917"
+      ],
+      "e": "El Porfiriato terminó en 1911."
+    },
+    {
+      "i": "🏗️",
+      "p": "¿Qué avances dejó como legado?",
+      "o": [
+        "Avances en infraestructura y economía",
+        "La reforma agraria",
+        "La Constitución de 1917",
+        "La Independencia"
+      ],
+      "e": "Dejó avances en infraestructura y economía."
+    },
+    {
+      "i": "⚠️",
+      "p": "¿Cuál fue el lado negativo de su legado?",
+      "o": [
+        "Una profunda desigualdad social",
+        "La falta de ferrocarriles",
+        "El fin de la economía",
+        "La pérdida del idioma"
+      ],
+      "e": "Dejó una profunda desigualdad social."
+    },
+    {
+      "i": "🔄",
+      "p": "¿Qué movimiento tuvo sus bases en el Porfiriato?",
+      "o": [
+        "La Revolución Mexicana",
+        "La Independencia",
+        "La Conquista",
+        "La época colonial"
+      ],
+      "e": "Sentó las bases de la Revolución Mexicana."
+    },
+    {
+      "i": "🏛️",
+      "p": "¿Qué lema aparece en el subtítulo de la infografía?",
+      "o": [
+        "Orden, progreso y un país en manos de Díaz",
+        "Tierra, Libertad y Justicia",
+        "Independencia y libertad",
+        "Libertad, igualdad y fraternidad"
+      ],
+      "e": "El subtítulo habla de orden, progreso y un país en manos de Díaz."
+    }
+  ]
+},
+{
+  "id": "revolucion",
+  "emoji": "✊",
+  "titulo": "La Revolución Mexicana",
+  "corto": "1910–1920 · Tierra y Libertad",
+  "imagen": "infografia-revolucion.jpg",
+  "alt": "Infografía de la Revolución Mexicana (1910–1920): qué fue, causas, principales líderes, etapas principales, consecuencias y legado.",
+  "porJuego": 10,
+  "dim": [
+    1312,
+    1199
+  ],
+  "zonas": [
+    {
+      "t": "Tierra, Libertad y Justicia",
+      "r": [
+        375,
+        150,
+        520,
+        78
+      ],
+      "intro": "El lema que resume lo que pedía el pueblo: <b>tierra para los campesinos, libertad política y justicia social</b>.",
+      "puntos": [
+        "<b>Tierra</b>: que los campesinos recuperaran las tierras que les quitaron las haciendas.",
+        "<b>Libertad</b>: elecciones libres y fin de la dictadura.",
+        "<b>Justicia</b>: mejores condiciones de vida y de trabajo para el pueblo.",
+        "“Tierra y Libertad” fue el lema de Ricardo Flores Magón y después de los zapatistas."
+      ],
+      "dato": "El 20 de noviembre se conmemora el inicio de la Revolución, por el llamado de Madero a levantarse en armas en 1910."
+    },
+    {
+      "t": "¿Qué fue?",
+      "r": [
+        8,
+        178,
+        360,
+        262
+      ],
+      "intro": "Un <b>movimiento armado y social</b> que buscó terminar con la dictadura de Porfirio Díaz y lograr un <b>México más justo</b>.",
+      "puntos": [
+        "Duró de <b>1910 a 1920</b>, según la infografía.",
+        "Participaron campesinos, obreros, maestros, mujeres, jóvenes y soldados de todo el país.",
+        "Fue una guerra con muchas facciones, no un solo ejército: cada líder tenía sus propios ideales.",
+        "Las mujeres participaron como <b>soldaderas</b>: acompañaban a las tropas, cuidaban a los heridos y muchas combatieron."
+      ],
+      "dato": "Se estima que murieron más de un millón de personas durante la Revolución, aunque las cifras varían según el historiador."
+    },
+    {
+      "t": "Causas",
+      "r": [
+        985,
+        178,
+        320,
+        262
+      ],
+      "intro": "Las causas fueron políticas, económicas y sociales.",
+      "puntos": [
+        "<b>Descontento por el Porfiriato</b>: una dictadura de más de 30 años, con fraudes y reelecciones.",
+        "<b>Pobreza y falta de tierras para campesinos</b>: muchas tierras estaban en pocas manos.",
+        "<b>Demandas de justicia social y democracia</b>: salarios dignos, jornadas razonables y elecciones libres.",
+        "En 1906 y 1907, las huelgas de <b>Cananea</b> y <b>Río Blanco</b> fueron reprimidas y aumentaron el enojo."
+      ],
+      "dato": "En 1908, Díaz dijo en una entrevista que México estaba listo para la democracia. Eso animó a la oposición, que se organizó rápidamente."
+    },
+    {
+      "t": "Principales líderes",
+      "r": [
+        5,
+        447,
+        675,
+        320
+      ],
+      "intro": "Cuatro líderes, cada uno con una causa.",
+      "puntos": [
+        "<b>Emiliano Zapata</b> (Tierra): campesino de Morelos. Con el <b>Plan de Ayala</b> (1911) exigió el reparto de tierras.",
+        "<b>Pancho Villa</b> (Pueblo): comandó la <b>División del Norte</b>, en Chihuahua y el norte del país.",
+        "<b>Francisco I. Madero</b> (Democracia): convocó al levantamiento con el <b>Plan de San Luis</b> y fue presidente de 1911 a 1913.",
+        "<b>Venustiano Carranza</b> (Constitución): encabezó al Ejército Constitucionalista y promovió la <b>Constitución de 1917</b>."
+      ],
+      "dato": "Madero murió asesinado en 1913, Zapata en 1919, Carranza en 1920 y Villa en 1923."
+    },
+    {
+      "t": "Etapas principales",
+      "r": [
+        700,
+        455,
+        605,
+        330
+      ],
+      "intro": "La Revolución tuvo <b>cuatro etapas</b>.",
+      "puntos": [
+        "<b>1. Inicio (1910–1911)</b>: levantamiento de Madero y caída de Díaz.",
+        "<b>2. Desarrollo (1911–1913)</b>: lucha entre facciones. Madero es presidente y es asesinado en 1913, tras el golpe de Victoriano Huerta (la “Decena Trágica”).",
+        "<b>3. Constitucionalista (1913–1917)</b>: Carranza se levanta contra Huerta con el Plan de Guadalupe e impulsa la <b>Constitución de 1917</b>.",
+        "<b>4. Fin del conflicto (1917–1920)</b>: consolidación del nuevo orden; en 1920 Álvaro Obregón llega a la presidencia."
+      ],
+      "dato": "La Constitución de 1917 se promulgó el 5 de febrero, en Querétaro, y es la que nos rige hoy, con muchas reformas."
+    },
+    {
+      "t": "Consecuencias",
+      "r": [
+        5,
+        778,
+        725,
+        310
+      ],
+      "intro": "La Revolución cambió la vida política y social del país.",
+      "puntos": [
+        "<b>Cambios en la estructura política y social</b>: se acabó la dictadura de Díaz y surgieron nuevas leyes.",
+        "<b>Mayor participación del pueblo</b> en la vida política: campesinos y obreros ya no podían ser ignorados.",
+        "<b>Reformas agrarias y laborales</b>: se repartieron tierras y se reconocieron derechos de los trabajadores.",
+        "<b>Fin del Porfiriato</b> y nacimiento de un <b>México moderno</b>."
+      ],
+      "dato": "Después de la Revolución se creó la Secretaría de Educación Pública (1921), que llevó escuelas a todo el país."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        735,
+        800,
+        570,
+        290
+      ],
+      "intro": "Su herencia sigue viva en las leyes y en la identidad nacional.",
+      "puntos": [
+        "<b>Constitución de 1917, con derechos sociales</b>: educación, reparto de tierras y derechos de los trabajadores (artículos 3, 27 y 123).",
+        "<b>Avances en la reforma agraria y laboral</b>: nacieron los ejidos y se reconoció la jornada de 8 horas.",
+        "<b>Identidad nacional más fuerte</b>: el arte, la música (corridos), el muralismo y la literatura retrataron la Revolución.",
+        "<b>Memoria histórica de lucha por la justicia</b>: la recordamos cada 20 de noviembre."
+      ],
+      "dato": "Los murales de Diego Rivera, José Clemente Orozco y David Alfaro Siqueiros cuentan la historia de México y de la Revolución."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🎖️",
+      "p": "¿Qué fue la Revolución Mexicana?",
+      "o": [
+        "Un movimiento armado y social contra la dictadura de Porfirio Díaz",
+        "Una guerra contra Estados Unidos",
+        "La lucha por independizarse de España",
+        "Un movimiento religioso"
+      ],
+      "e": "Fue un movimiento armado y social que buscó poner fin a la dictadura de Porfirio Díaz."
+    },
+    {
+      "i": "📆",
+      "p": "¿Qué años abarca la Revolución Mexicana, según la infografía?",
+      "o": [
+        "1910–1920",
+        "1810–1821",
+        "1876–1911",
+        "1521–1821"
+      ],
+      "e": "De 1910 a 1920."
+    },
+    {
+      "i": "🗣️",
+      "p": "¿Cuál es el lema que aparece en la infografía?",
+      "o": [
+        "Tierra, Libertad y Justicia",
+        "Orden y Progreso",
+        "Independencia y Libertad",
+        "Libertad, Igualdad y Fraternidad"
+      ],
+      "e": "“Tierra, Libertad y Justicia”."
+    },
+    {
+      "i": "😤",
+      "p": "¿Contra qué régimen se rebelaron?",
+      "o": [
+        "Contra el Porfiriato",
+        "Contra la Colonia",
+        "Contra el Imperio Mexica",
+        "Contra la monarquía española"
+      ],
+      "e": "Contra el Porfiriato."
+    },
+    {
+      "i": "🌾",
+      "p": "¿Cuál fue otra causa de la Revolución?",
+      "o": [
+        "La pobreza y la falta de tierras para los campesinos",
+        "El exceso de tierras repartidas",
+        "La llegada de los españoles",
+        "La invención del telégrafo"
+      ],
+      "e": "La pobreza y falta de tierras para campesinos."
+    },
+    {
+      "i": "⚖️",
+      "p": "¿Qué demandaba el pueblo?",
+      "o": [
+        "Justicia social y democracia",
+        "Un rey para México",
+        "El regreso de la Colonia",
+        "Más impuestos"
+      ],
+      "e": "Demandas de justicia social y democracia."
+    },
+    {
+      "i": "🌽",
+      "p": "¿Qué líder representa la “Tierra”?",
+      "o": [
+        "Emiliano Zapata",
+        "Pancho Villa",
+        "Francisco I. Madero",
+        "Venustiano Carranza"
+      ],
+      "e": "Emiliano Zapata (Tierra)."
+    },
+    {
+      "i": "🐎",
+      "p": "¿Qué líder representa al “Pueblo”?",
+      "o": [
+        "Pancho Villa",
+        "Emiliano Zapata",
+        "Francisco I. Madero",
+        "Venustiano Carranza"
+      ],
+      "e": "Pancho Villa (Pueblo)."
+    },
+    {
+      "i": "🗳️",
+      "p": "¿Qué líder representa la “Democracia”?",
+      "o": [
+        "Francisco I. Madero",
+        "Pancho Villa",
+        "Emiliano Zapata",
+        "Venustiano Carranza"
+      ],
+      "e": "Francisco I. Madero (Democracia)."
+    },
+    {
+      "i": "📘",
+      "p": "¿Qué líder representa la “Constitución”?",
+      "o": [
+        "Venustiano Carranza",
+        "Francisco I. Madero",
+        "Pancho Villa",
+        "Emiliano Zapata"
+      ],
+      "e": "Venustiano Carranza (Constitución)."
+    },
+    {
+      "i": "1️⃣",
+      "p": "¿Qué ocurrió en la etapa de inicio (1910–1911)?",
+      "o": [
+        "El levantamiento de Madero y la caída de Díaz",
+        "La promulgación de la Constitución",
+        "El Grito de Dolores",
+        "La consolidación del nuevo orden"
+      ],
+      "e": "Levantamiento de Madero y caída de Díaz."
+    },
+    {
+      "i": "2️⃣",
+      "p": "¿Qué caracterizó la etapa de desarrollo (1911–1913)?",
+      "o": [
+        "La lucha entre facciones",
+        "La paz total",
+        "La reelección de Díaz",
+        "La llegada de los españoles"
+      ],
+      "e": "La lucha entre facciones."
+    },
+    {
+      "i": "3️⃣",
+      "p": "¿Qué hizo Carranza en la etapa constitucionalista (1913–1917)?",
+      "o": [
+        "Impulsó la Constitución",
+        "Dio el Grito de Dolores",
+        "Fundó Tenochtitlán",
+        "Gobernó durante el Porfiriato"
+      ],
+      "e": "Carranza impulsó la Constitución."
+    },
+    {
+      "i": "4️⃣",
+      "p": "¿Qué ocurrió en la última etapa (1917–1920)?",
+      "o": [
+        "La consolidación del nuevo orden",
+        "La caída de Díaz",
+        "El levantamiento de Madero",
+        "La Independencia"
+      ],
+      "e": "La consolidación del nuevo orden."
+    },
+    {
+      "i": "📖",
+      "p": "¿En qué año se promulgó la Constitución que aparece en la infografía?",
+      "o": [
+        "1917",
+        "1910",
+        "1857",
+        "1821"
+      ],
+      "e": "La Constitución de 1917."
+    },
+    {
+      "i": "🏛️",
+      "p": "¿Cuál fue una consecuencia de la Revolución?",
+      "o": [
+        "Reformas agrarias y laborales",
+        "El regreso del Porfiriato",
+        "El inicio de la Colonia",
+        "La invención de la imprenta"
+      ],
+      "e": "Reformas agrarias y laborales."
+    },
+    {
+      "i": "🧑‍🤝‍🧑",
+      "p": "¿Qué cambió en la vida política del país?",
+      "o": [
+        "Hubo mayor participación del pueblo",
+        "El pueblo dejó de participar",
+        "Se restauró la monarquía",
+        "Se eliminó el voto"
+      ],
+      "e": "Hubo mayor participación del pueblo en la vida política."
+    },
+    {
+      "i": "🦅",
+      "p": "¿Cuál de estos forma parte del legado de la Revolución?",
+      "o": [
+        "La Constitución de 1917, con derechos sociales",
+        "La Constitución de 1824",
+        "El Virreinato",
+        "El Porfiriato"
+      ],
+      "e": "La Constitución de 1917, con derechos sociales."
+    },
+    {
+      "i": "🌟",
+      "p": "Según la infografía, ¿qué sentó las bases la Revolución?",
+      "o": [
+        "Las bases de un México más justo y democrático",
+        "Las bases de la Colonia",
+        "Las bases del Imperio Mexica",
+        "Las bases del Porfiriato"
+      ],
+      "e": "La Revolución transformó al país y sentó las bases de un México más justo y democrático."
+    }
   ]
 }
 ];
