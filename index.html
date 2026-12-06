@@ -63,7 +63,7 @@ main{padding:34px clamp(16px,4vw,54px) 60px;min-width:0}
 /* Portada */
 .portada{min-height:calc(100vh - 100px);place-items:center;text-align:center}
 .portada.visible{display:grid}
-.portada .rosa{width:clamp(110px,16vw,170px);margin-bottom:8px;animation:gira 60s linear infinite}
+.portada-gif{display:block;width:clamp(260px,44vw,500px);height:auto;margin:0 auto 18px;border-radius:18px;border:4px solid var(--oro2);box-shadow:0 14px 34px rgba(27,51,88,.28)}
 @keyframes gira{to{transform:rotate(360deg)}}
 .portada h1{
   font-family:'Cinzel',Georgia,serif;font-weight:800;font-size:clamp(3.4rem,11vw,8rem);
@@ -264,6 +264,7 @@ main{padding:34px clamp(16px,4vw,54px) 60px;min-width:0}
 .tema-btn:not(.activo) span small{display:none}
 .tema-btn{padding:6px 9px}
 .temas{gap:5px}
+@media(min-width:861px){.lateral{overflow:hidden}.temas{overflow-y:auto;flex:1 1 auto;min-height:0;padding-right:3px;scrollbar-width:thin}}
 .firma{font-size:.74rem}
 .app.plegado{grid-template-columns:54px 1fr}
 .app.plegado .lateral{padding:14px 6px;align-items:center}
@@ -355,14 +356,7 @@ main{padding-top:18px}
     <!-- PORTADA -->
     <section class="vista portada" id="v-portada">
       <div>
-        <svg class="rosa" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="92" fill="none" stroke="#c8952a" stroke-width="4"/>
-          <circle cx="100" cy="100" r="78" fill="none" stroke="#1b3358" stroke-width="1.5" stroke-dasharray="3 6"/>
-          <path d="M100 12l16 72 72 16-72 16-16 72-16-72-72-16 72-16z" fill="#1b3358"/>
-          <path d="M100 12l16 72-16 16zM188 100l-72 16-16-16zM100 188l-16-72 16-16zM12 100l72-16 16 16z" fill="#c8952a"/>
-          <path d="M100 100l38-38-14 52zM100 100l38 38-52-14zM100 100l-38 38 14-52zM100 100l-38-38 52 14z" fill="#b3261e" opacity=".85"/>
-          <circle cx="100" cy="100" r="7" fill="#fffaf0" stroke="#1b3358" stroke-width="3"/>
-        </svg>
+        <img class="portada-gif" src="portada.gif" alt="Historia de México y el Mundo" width="553" height="309">
         <h1>Historia</h1>
         <p class="sub">Explora cada tema con su infografía y pon a prueba lo que aprendiste con un quiz.</p>
         <button class="btn oro" id="empezar">Comenzar el viaje →</button>
@@ -2675,6 +2669,2596 @@ const TEMAS = [
         "Las bases del Porfiriato"
       ],
       "e": "La Revolución transformó al país y sentó las bases de un México más justo y democrático."
+    }
+  ]
+},
+{
+  "id": "mesopotamia",
+  "emoji": "🏺",
+  "titulo": "Mesopotamia",
+  "corto": "La cuna de la civilización · 3500–539 a.C.",
+  "imagen": "infografia-mesopotamia.jpg",
+  "alt": "Infografía de Mesopotamia, la cuna de la civilización: ubicación, cronología, grandes culturas, aportaciones, vida cotidiana, religión, arquitectura y legado.",
+  "porJuego": 10,
+  "dim": [
+    1312,
+    1199
+  ],
+  "zonas": [
+    {
+      "t": "¿Dónde estaba?",
+      "r": [
+        8,
+        215,
+        625,
+        225
+      ],
+      "intro": "En el <b>Oriente Medio</b>, entre los ríos <b>Tigris y Éufrates</b>, en la actual <b>Irak</b>.",
+      "puntos": [
+        "El nombre <b>Mesopotamia</b> significa “tierra entre ríos”.",
+        "Las crecidas de los ríos dejaban tierras muy fértiles, ideales para sembrar.",
+        "Esa zona se conoce como parte de la <b>Media Luna Fértil</b>.",
+        "Hoy el territorio corresponde sobre todo a Irak, con partes de Siria, Turquía e Irán."
+      ],
+      "dato": "Los ríos también servían para transportar mercancías y para regar los campos por medio de canales."
+    },
+    {
+      "t": "¿Cuándo surgió?",
+      "r": [
+        635,
+        210,
+        670,
+        225
+      ],
+      "intro": "Aproximadamente desde el <b>3500 a.C.</b> hasta el <b>539 a.C.</b>",
+      "puntos": [
+        "Las primeras ciudades surgieron cerca del 3500 a.C., en la región de Sumer.",
+        "Pasaron más de <b>3,000 años</b> entre sus primeras ciudades y su final.",
+        "En <b>539 a.C.</b> Babilonia fue conquistada por el rey persa Ciro el Grande.",
+        "Dentro de ese tiempo se sucedieron varios pueblos y reinos."
+      ],
+      "dato": "Por sus primeras ciudades, la escritura y las leyes, se le llama “la cuna de la civilización”."
+    },
+    {
+      "t": "Grandes culturas",
+      "r": [
+        8,
+        435,
+        640,
+        282
+      ],
+      "intro": "Cuatro pueblos importantes: <b>sumerios, acadios, babilonios y asirios</b>.",
+      "puntos": [
+        "<b>Sumerios</b>: fundaron las primeras ciudades-estado, como Ur y Uruk, e inventaron la escritura.",
+        "<b>Acadios</b>: con el rey Sargón formaron uno de los primeros imperios.",
+        "<b>Babilonios</b>: su rey Hammurabi creó un famoso código de leyes; su capital fue Babilonia.",
+        "<b>Asirios</b>: fueron un pueblo guerrero con un poderoso ejército y capital en Nínive."
+      ],
+      "dato": "La puerta azul con toros de la imagen recuerda a la Puerta de Ishtar, de Babilonia."
+    },
+    {
+      "t": "Aportaciones",
+      "r": [
+        650,
+        435,
+        650,
+        305
+      ],
+      "intro": "Escritura, matemáticas, la rueda, el arado, leyes, astronomía y medicina.",
+      "puntos": [
+        "<b>Escritura cuneiforme</b>: signos en forma de cuña hechos en tablillas de arcilla.",
+        "<b>Sistema de numeración de base 60</b>: de ahí vienen los 60 minutos de la hora y los 360 grados del círculo.",
+        "<b>La rueda y el arado</b>: facilitaron el transporte y el trabajo del campo.",
+        "<b>Código de Hammurabi</b>: leyes escritas para toda la sociedad; además hubo avances en astronomía y medicina."
+      ],
+      "dato": "El Código de Hammurabi se grabó en una gran piedra, y se basaba en la idea de que el castigo debía corresponder al daño."
+    },
+    {
+      "t": "Vida cotidiana",
+      "r": [
+        8,
+        722,
+        700,
+        240
+      ],
+      "intro": "Vivían en <b>ciudades-estado</b> y se dedicaban a la agricultura, el comercio y la artesanía.",
+      "puntos": [
+        "Cada ciudad-estado tenía su propio gobernante y sus propios templos.",
+        "Las casas se hacían de <b>adobe</b> (barro y paja secados al sol).",
+        "Los campesinos regaban sus cultivos con canales y usaban el arado tirado por bueyes.",
+        "Los escribas, que sabían escribir, tenían un papel muy importante."
+      ],
+      "dato": "Se cultivaban cebada, trigo y dátiles, y se criaban ovejas y cabras."
+    },
+    {
+      "t": "Religión",
+      "r": [
+        715,
+        735,
+        590,
+        230
+      ],
+      "intro": "Adoraban a <b>muchos dioses</b>: Anu, Enlil e Inanna.",
+      "puntos": [
+        "<b>Anu</b>: dios del cielo.",
+        "<b>Enlil</b>: dios del viento.",
+        "<b>Inanna</b>: diosa del amor y la guerra.",
+        "Cada ciudad tenía un dios protector y un templo principal: el zigurat."
+      ],
+      "dato": "Los mesopotámicos creían que los dioses controlaban la naturaleza, por eso hacían ofrendas y ceremonias."
+    },
+    {
+      "t": "Arquitectura",
+      "r": [
+        8,
+        968,
+        700,
+        225
+      ],
+      "intro": "Templos en forma de <b>pirámides escalonadas (zigurats)</b>, palacios y murallas.",
+      "puntos": [
+        "El <b>zigurat</b> era un templo de varios pisos, con escaleras, dedicado a un dios.",
+        "Se construían con <b>ladrillos de adobe</b>, porque había poca piedra.",
+        "Levantaron <b>palacios</b> para los reyes y grandes <b>murallas</b> para defender las ciudades.",
+        "Babilonia tuvo la famosa puerta de Ishtar, decorada con ladrillos azules."
+      ],
+      "dato": "La Torre de Babel de la tradición bíblica pudo estar inspirada en un zigurat de Babilonia."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        712,
+        972,
+        595,
+        222
+      ],
+      "intro": "Escritura, leyes, calendario, matemáticas y muchas <b>bases de nuestra cultura actual</b>.",
+      "puntos": [
+        "La escritura permitió conservar leyes, cuentas y relatos.",
+        "Los códigos de leyes influyeron en la idea de justicia escrita.",
+        "El calendario y la astronomía ayudaron a medir el tiempo.",
+        "Nuestra manera de dividir el tiempo y los ángulos viene del sistema de base 60."
+      ],
+      "dato": "Una de las obras literarias más antiguas, la Epopeya de Gilgamesh, nació en Mesopotamia."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🌊",
+      "p": "¿Entre qué ríos se ubicaba Mesopotamia?",
+      "o": [
+        "Tigris y Éufrates",
+        "Nilo y Amarillo",
+        "Ganges e Indo",
+        "Danubio y Rin"
+      ],
+      "e": "Entre el Tigris y el Éufrates."
+    },
+    {
+      "i": "🗺️",
+      "p": "¿En qué país actual se ubica principalmente?",
+      "o": [
+        "Irak",
+        "Egipto",
+        "México",
+        "Grecia"
+      ],
+      "e": "En la actual Irak."
+    },
+    {
+      "i": "⏳",
+      "p": "¿Desde cuándo surgió, aproximadamente?",
+      "o": [
+        "3500 a.C.",
+        "1500 d.C.",
+        "800 a.C.",
+        "100 d.C."
+      ],
+      "e": "Desde el 3500 a.C."
+    },
+    {
+      "i": "🏁",
+      "p": "¿Hasta qué año se extiende su periodo, según la infografía?",
+      "o": [
+        "539 a.C.",
+        "146 a.C.",
+        "30 a.C.",
+        "476 d.C."
+      ],
+      "e": "Hasta el 539 a.C."
+    },
+    {
+      "i": "👥",
+      "p": "¿Cuál de estos es un pueblo de Mesopotamia?",
+      "o": [
+        "Sumerios",
+        "Mayas",
+        "Romanos",
+        "Vikingos"
+      ],
+      "e": "Los sumerios."
+    },
+    {
+      "i": "🏰",
+      "p": "¿Cuál de estos pueblos también se menciona?",
+      "o": [
+        "Babilonios",
+        "Olmecas",
+        "Aztecas",
+        "Fenicios"
+      ],
+      "e": "Los babilonios; también acadios y asirios."
+    },
+    {
+      "i": "✍️",
+      "p": "¿Cómo se llamaba su escritura?",
+      "o": [
+        "Cuneiforme",
+        "Jeroglífica",
+        "Latina",
+        "Maya"
+      ],
+      "e": "Escritura cuneiforme."
+    },
+    {
+      "i": "🔢",
+      "p": "¿En qué base estaba su sistema de numeración?",
+      "o": [
+        "Base 60",
+        "Base 10",
+        "Base 20",
+        "Base 2"
+      ],
+      "e": "En base 60."
+    },
+    {
+      "i": "🛞",
+      "p": "¿Cuál de estas invenciones se les atribuye?",
+      "o": [
+        "La rueda",
+        "La imprenta",
+        "La pólvora",
+        "El papel"
+      ],
+      "e": "La rueda y el arado."
+    },
+    {
+      "i": "📜",
+      "p": "¿Cómo se llama su código de leyes más famoso?",
+      "o": [
+        "Código de Hammurabi",
+        "Código Justiniano",
+        "Las Doce Tablas",
+        "Constitución de 1917"
+      ],
+      "e": "El Código de Hammurabi."
+    },
+    {
+      "i": "🏘️",
+      "p": "¿De qué material eran sus casas?",
+      "o": [
+        "Adobe",
+        "Mármol",
+        "Madera de pino",
+        "Cristal"
+      ],
+      "e": "Eran de adobe."
+    },
+    {
+      "i": "🌾",
+      "p": "¿A qué se dedicaban?",
+      "o": [
+        "Agricultura, comercio y artesanía",
+        "Solo a la pesca",
+        "Solo a la guerra",
+        "Solo a la minería"
+      ],
+      "e": "Se dedicaban a la agricultura, el comercio y la artesanía."
+    },
+    {
+      "i": "🌬️",
+      "p": "¿Qué dios era Enlil?",
+      "o": [
+        "El dios del viento",
+        "El dios del cielo",
+        "La diosa del amor y la guerra",
+        "El dios del sol"
+      ],
+      "e": "Enlil era el dios del viento."
+    },
+    {
+      "i": "💘",
+      "p": "¿Quién era Inanna?",
+      "o": [
+        "Diosa del amor y la guerra",
+        "Diosa de la magia",
+        "Diosa del mar",
+        "Diosa de la sabiduría"
+      ],
+      "e": "Inanna era la diosa del amor y la guerra."
+    },
+    {
+      "i": "🏔️",
+      "p": "¿Cómo se llaman sus templos en forma de pirámides escalonadas?",
+      "o": [
+        "Zigurats",
+        "Acrópolis",
+        "Pagodas",
+        "Coliseos"
+      ],
+      "e": "Zigurats."
+    },
+    {
+      "i": "🏙️",
+      "p": "¿Cómo estaban organizados políticamente?",
+      "o": [
+        "En ciudades-estado",
+        "En un solo imperio desde el inicio",
+        "En tribus nómadas",
+        "En repúblicas modernas"
+      ],
+      "e": "Vivían en ciudades-estado."
+    },
+    {
+      "i": "⭐",
+      "p": "¿Por qué se le llama “la cuna de la civilización”?",
+      "o": [
+        "Porque ahí surgieron las primeras ciudades, la escritura y las leyes",
+        "Porque ahí nació el primer ser humano",
+        "Porque era la región más fría",
+        "Porque ahí se inventó el automóvil"
+      ],
+      "e": "Allí surgieron las primeras ciudades, la escritura y las leyes escritas."
+    }
+  ]
+},
+{
+  "id": "egipto",
+  "emoji": "🔺",
+  "titulo": "Egipto",
+  "corto": "Civilización del Nilo · 3100–30 a.C.",
+  "imagen": "infografia-egipto.jpg",
+  "alt": "Infografía del antiguo Egipto: ubicación, cronología, grandes dinastías, aportaciones, vida cotidiana, religión, arquitectura y legado.",
+  "porJuego": 10,
+  "dim": [
+    1224,
+    1285
+  ],
+  "zonas": [
+    {
+      "t": "¿Dónde estaba?",
+      "r": [
+        8,
+        265,
+        510,
+        235
+      ],
+      "intro": "En <b>África</b>, a orillas del <b>río Nilo</b>, en el noreste del continente.",
+      "puntos": [
+        "El Nilo cruza el desierto de sur a norte y desemboca en el mar Mediterráneo.",
+        "Cada año el río <b>se desbordaba</b> y dejaba un limo muy fértil.",
+        "Casi toda la población vivía junto al río; el resto era desierto.",
+        "Por eso se decía que Egipto era “un regalo del Nilo”."
+      ],
+      "dato": "Los egipcios llamaban “Tierra Negra” a la zona fértil junto al río y “Tierra Roja” al desierto."
+    },
+    {
+      "t": "¿Cuándo existió?",
+      "r": [
+        565,
+        285,
+        650,
+        220
+      ],
+      "intro": "Aproximadamente desde el <b>3100 a.C.</b> hasta el <b>30 a.C.</b> (más de 3,000 años).",
+      "puntos": [
+        "Hacia el 3100 a.C. el Alto y el Bajo Egipto se unieron bajo un solo rey.",
+        "En el <b>30 a.C.</b> Egipto pasó a ser provincia del Imperio romano, tras la muerte de Cleopatra.",
+        "Es una de las civilizaciones más largas de la historia.",
+        "Cleopatra vivió más cerca de nuestra época que de la construcción de la Gran Pirámide."
+      ],
+      "dato": "La Gran Pirámide de Giza se construyó hace unos 4,500 años; Cleopatra vivió hace unos 2,000."
+    },
+    {
+      "t": "Grandes dinastías",
+      "r": [
+        8,
+        510,
+        620,
+        270
+      ],
+      "intro": "Se organizó en <b>dinastías</b>: la Antigua, la Media y la Nueva.",
+      "puntos": [
+        "<b>Dinastía Antigua</b> (3100–2160 a.C.): se construyeron las grandes pirámides.",
+        "<b>Dinastía Media</b> (2055–1650 a.C.): Egipto se reunificó y creció el comercio.",
+        "<b>Dinastía Nueva</b> (1550–1070 a.C.): época del imperio, con faraones como Ramsés II y Tutankamón.",
+        "El gobernante era el <b>faraón</b>, considerado hijo de los dioses."
+      ],
+      "dato": "A estas etapas los historiadores suelen llamarlas Reino Antiguo, Reino Medio y Reino Nuevo."
+    },
+    {
+      "t": "Aportaciones",
+      "r": [
+        632,
+        510,
+        585,
+        270
+      ],
+      "intro": "Escritura jeroglífica, pirámides, calendario solar, papiro, medicina y matemáticas.",
+      "puntos": [
+        "<b>Escritura jeroglífica</b>: dibujos y signos que representaban ideas y sonidos.",
+        "<b>Calendario solar</b> de 365 días, base de nuestro calendario.",
+        "<b>Papiro</b>: un material para escribir hecho con una planta del Nilo, antecesor del papel.",
+        "Avances en <b>medicina y matemáticas</b>: curaban heridas, medían terrenos y calculaban volúmenes."
+      ],
+      "dato": "La Piedra de Rosetta, descubierta en 1799, permitió descifrar los jeroglíficos."
+    },
+    {
+      "t": "Vida cotidiana",
+      "r": [
+        8,
+        780,
+        670,
+        225
+      ],
+      "intro": "Vivían en aldeas y ciudades y se dedicaban a la <b>agricultura</b>, el comercio y la artesanía.",
+      "puntos": [
+        "La mayoría eran <b>campesinos</b> que sembraban trigo y cebada junto al Nilo.",
+        "Había artesanos, comerciantes, escribas, sacerdotes y soldados.",
+        "Creían en <b>muchos dioses</b> y hacían ceremonias religiosas.",
+        "Los escribas, que dominaban la escritura, eran muy respetados."
+      ],
+      "dato": "En época de inundación, cuando no se podía sembrar, muchos campesinos trabajaban en las construcciones del faraón."
+    },
+    {
+      "t": "Religión",
+      "r": [
+        688,
+        785,
+        525,
+        220
+      ],
+      "intro": "Adoraban a muchos dioses: <b>Ra, Isis y Osiris</b>.",
+      "puntos": [
+        "<b>Ra</b>: dios del sol.",
+        "<b>Isis</b>: diosa de la magia.",
+        "<b>Osiris</b>: dios de la vida después de la muerte.",
+        "Creían en la vida después de la muerte, por eso <b>momificaban</b> a los muertos."
+      ],
+      "dato": "La momificación conservaba el cuerpo, que según su creencia el difunto necesitaría en el más allá."
+    },
+    {
+      "t": "Arquitectura",
+      "r": [
+        8,
+        1010,
+        650,
+        265
+      ],
+      "intro": "Grandes <b>pirámides, templos y obeliscos</b>, como las famosas pirámides de Giza.",
+      "puntos": [
+        "Las <b>pirámides</b> eran tumbas para los faraones.",
+        "Los <b>templos</b> se dedicaban a los dioses y tenían grandes columnas.",
+        "Los <b>obeliscos</b> eran columnas altas de piedra con inscripciones.",
+        "La Gran Esfinge de Giza tiene cuerpo de león y rostro humano."
+      ],
+      "dato": "La Gran Pirámide de Giza, de Keops, fue la construcción más alta del mundo durante unos 3,800 años."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        668,
+        1010,
+        545,
+        265
+      ],
+      "intro": "Sigue inspirando al mundo por sus <b>conocimientos, monumentos y misterios</b>.",
+      "puntos": [
+        "Sus monumentos son visitados cada año por millones de personas.",
+        "La escritura, el calendario y la medicina dejaron huella en otras culturas.",
+        "Su arte y su religión siguen despertando interés.",
+        "La egiptología estudia esta civilización desde hace más de 200 años."
+      ],
+      "dato": "El Ojo de Horus de la imagen era un símbolo de protección y salud."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🌍",
+      "p": "¿En qué continente estaba Egipto?",
+      "o": [
+        "África",
+        "Asia",
+        "Europa",
+        "América"
+      ],
+      "e": "En África."
+    },
+    {
+      "i": "🌊",
+      "p": "¿A orillas de qué río se desarrolló?",
+      "o": [
+        "El Nilo",
+        "El Tigris",
+        "El Amarillo",
+        "El Danubio"
+      ],
+      "e": "A orillas del Nilo."
+    },
+    {
+      "i": "📅",
+      "p": "¿Desde cuándo existió, aproximadamente?",
+      "o": [
+        "3100 a.C.",
+        "500 a.C.",
+        "1000 d.C.",
+        "1500 a.C."
+      ],
+      "e": "Desde el 3100 a.C."
+    },
+    {
+      "i": "🏁",
+      "p": "¿Hasta qué año, según la infografía?",
+      "o": [
+        "30 a.C.",
+        "146 a.C.",
+        "476 d.C.",
+        "539 a.C."
+      ],
+      "e": "Hasta el 30 a.C."
+    },
+    {
+      "i": "⌛",
+      "p": "¿Cuánto duró, aproximadamente?",
+      "o": [
+        "Más de 3,000 años",
+        "Unos 100 años",
+        "Unos 500 años",
+        "Unos 20 años"
+      ],
+      "e": "Más de 3,000 años."
+    },
+    {
+      "i": "👑",
+      "p": "¿Cómo se llamaba al gobernante de Egipto?",
+      "o": [
+        "Faraón",
+        "Emperador",
+        "Cónsul",
+        "Virrey"
+      ],
+      "e": "Faraón."
+    },
+    {
+      "i": "🔺",
+      "p": "¿Qué dinastía se menciona entre las tres principales?",
+      "o": [
+        "La Dinastía Media",
+        "La Dinastía Ming",
+        "La Dinastía Han",
+        "La Dinastía Xia"
+      ],
+      "e": "La Antigua, la Media y la Nueva."
+    },
+    {
+      "i": "✍️",
+      "p": "¿Cómo se llamaba la escritura egipcia?",
+      "o": [
+        "Jeroglífica",
+        "Cuneiforme",
+        "Latina",
+        "Griega"
+      ],
+      "e": "Escritura jeroglífica."
+    },
+    {
+      "i": "📃",
+      "p": "¿Qué material para escribir inventaron los egipcios?",
+      "o": [
+        "El papiro",
+        "El papel de arroz",
+        "La tablilla de arcilla",
+        "El pergamino"
+      ],
+      "e": "El papiro."
+    },
+    {
+      "i": "☀️",
+      "p": "¿Qué tipo de calendario usaban?",
+      "o": [
+        "Solar",
+        "Lunar",
+        "Azteca",
+        "Chino"
+      ],
+      "e": "Calendario solar."
+    },
+    {
+      "i": "🌾",
+      "p": "¿A qué se dedicaba gran parte de la población?",
+      "o": [
+        "A la agricultura",
+        "A la minería de oro",
+        "A la navegación oceánica",
+        "A la ganadería nómada"
+      ],
+      "e": "A la agricultura, el comercio y la artesanía."
+    },
+    {
+      "i": "☀️",
+      "p": "¿Quién era Ra?",
+      "o": [
+        "El dios del sol",
+        "La diosa de la magia",
+        "El dios de la vida después de la muerte",
+        "La diosa del amor"
+      ],
+      "e": "Ra, dios del sol."
+    },
+    {
+      "i": "🪄",
+      "p": "¿Quién era Isis?",
+      "o": [
+        "La diosa de la magia",
+        "El dios del sol",
+        "El dios del cielo",
+        "La diosa de la guerra"
+      ],
+      "e": "Isis, diosa de la magia."
+    },
+    {
+      "i": "⚰️",
+      "p": "¿Quién era Osiris?",
+      "o": [
+        "El dios de la vida después de la muerte",
+        "El dios del sol",
+        "El dios del viento",
+        "El dios del mar"
+      ],
+      "e": "Osiris, dios de la vida después de la muerte."
+    },
+    {
+      "i": "🏜️",
+      "p": "¿Dónde están las famosas pirámides que se mencionan?",
+      "o": [
+        "En Giza",
+        "En Teotihuacán",
+        "En Atenas",
+        "En Roma"
+      ],
+      "e": "Las pirámides de Giza."
+    },
+    {
+      "i": "🏛️",
+      "p": "¿Cuál de estas construcciones se menciona en la infografía?",
+      "o": [
+        "Obeliscos",
+        "Zigurats",
+        "Acueductos",
+        "Acrópolis"
+      ],
+      "e": "Pirámides, templos y obeliscos."
+    },
+    {
+      "i": "🧿",
+      "p": "¿Qué ha dejado Egipto al mundo?",
+      "o": [
+        "Conocimientos, monumentos y misterios que inspiran hasta hoy",
+        "Nada, desapareció sin dejar huella",
+        "Solo ruinas sin importancia",
+        "Solamente leyendas"
+      ],
+      "e": "Su cultura sigue inspirando al mundo."
+    }
+  ]
+},
+{
+  "id": "china",
+  "emoji": "🐉",
+  "titulo": "China antigua",
+  "corto": "Una gran historia milenaria",
+  "imagen": "infografia-china.jpg",
+  "alt": "Infografía de las civilizaciones antiguas de China: dónde surgió, cuándo y cómo fue, grandes dinastías, aportes, vida cotidiana, filosofía y religión, y legado.",
+  "porJuego": 10,
+  "dim": [
+    1224,
+    1285
+  ],
+  "zonas": [
+    {
+      "t": "¿Dónde surgió?",
+      "r": [
+        8,
+        250,
+        505,
+        250
+      ],
+      "intro": "En <b>Asia</b>, junto al río <b>Amarillo (Huang He)</b> y el río <b>Yangtsé</b>.",
+      "puntos": [
+        "Estos dos ríos regaban las tierras y permitieron la agricultura.",
+        "El <b>Huang He</b> lleva tierra amarilla, de ahí su nombre.",
+        "El territorio estaba protegido por montañas, desiertos y el mar.",
+        "Esa geografía hizo que China se desarrollara con cierto aislamiento."
+      ],
+      "dato": "El río Amarillo fue llamado “la cuna de la civilización china”, pero también se le temía por sus grandes inundaciones."
+    },
+    {
+      "t": "¿Cuándo y cómo fue?",
+      "r": [
+        520,
+        245,
+        380,
+        255
+      ],
+      "intro": "Hace <b>más de 5,000 años</b>, con las primeras aldeas agrícolas; luego formaron <b>civilizaciones y dinastías</b>.",
+      "puntos": [
+        "Primero hubo pequeñas aldeas que cultivaban mijo y arroz.",
+        "Con el tiempo las aldeas se unieron y surgieron ciudades y reinos.",
+        "Después gobernaron familias reales llamadas <b>dinastías</b>.",
+        "La historia de China es muy larga y continua."
+      ],
+      "dato": "El arroz se cultivó sobre todo en el sur, junto al Yangtsé, y el mijo en el norte, junto al río Amarillo."
+    },
+    {
+      "t": "Grandes Dinastías",
+      "r": [
+        8,
+        500,
+        1205,
+        195
+      ],
+      "intro": "Cinco dinastías: <b>Xia, Shang, Zhou, Qin y Han</b>.",
+      "puntos": [
+        "<b>Xia</b> (≈2100–1600 a.C.): la primera dinastía, casi legendaria.",
+        "<b>Shang</b> (1600–1046 a.C.): desarrollo de la escritura.",
+        "<b>Zhou</b> (1046–256 a.C.): surgió la filosofía y un orden social.",
+        "<b>Qin</b> (221–206 a.C.): unificación del país; <b>Han</b> (206 a.C.–220 d.C.): Ruta de la Seda."
+      ],
+      "dato": "Del nombre “Qin” viene el nombre de China. El primer emperador, Qin Shi Huang, empezó la Gran Muralla."
+    },
+    {
+      "t": "Grandes aportes",
+      "r": [
+        8,
+        690,
+        610,
+        305
+      ],
+      "intro": "Escritura, papel, brújula, pólvora, imprenta, medicina y astronomía.",
+      "puntos": [
+        "<b>La escritura china</b>: usa caracteres (ideogramas) que se siguen usando hoy.",
+        "<b>El papel</b>: se perfeccionó en China, hacia el año 105 d.C.",
+        "<b>La brújula, la pólvora y la imprenta</b>: tres inventos que cambiaron el mundo.",
+        "Avances en <b>medicina y astronomía</b>, como la acupuntura y los registros de eclipses."
+      ],
+      "dato": "El papel, la brújula, la pólvora y la imprenta se conocen como los “cuatro grandes inventos” de China."
+    },
+    {
+      "t": "Vida cotidiana",
+      "r": [
+        625,
+        690,
+        590,
+        305
+      ],
+      "intro": "Vivían en aldeas y ciudades, y se dedicaban a la <b>agricultura, la artesanía y el comercio</b>.",
+      "puntos": [
+        "La mayoría eran campesinos que cultivaban arroz y mijo.",
+        "Los artesanos hacían seda, cerámica y objetos de bronce.",
+        "Se desarrolló una sociedad con <b>leyes y sistemas de gobierno</b>.",
+        "Tuvieron una <b>rica cultura</b>: poesía, música, pintura y caligrafía."
+      ],
+      "dato": "La seda fue un secreto chino durante siglos y llegaba a Europa por la Ruta de la Seda."
+    },
+    {
+      "t": "Filosofía y religión",
+      "r": [
+        8,
+        1005,
+        670,
+        270
+      ],
+      "intro": "Confucianismo, taoísmo y budismo, que <b>aún influyen</b> en su cultura.",
+      "puntos": [
+        "<b>Confucianismo</b>: basado en Confucio; da importancia al respeto, la familia y la educación.",
+        "<b>Taoísmo</b>: propone vivir en armonía con la naturaleza; su símbolo es el yin y yang.",
+        "<b>Budismo</b>: llegó desde la India y se extendió por China.",
+        "Estas ideas siguen presentes en las costumbres y valores de la sociedad china."
+      ],
+      "dato": "El yin y el yang representan dos fuerzas opuestas que se complementan."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        685,
+        1005,
+        535,
+        270
+      ],
+      "intro": "Dejó un <b>legado cultural y tecnológico</b> que sigue vigente en el mundo actual.",
+      "puntos": [
+        "Sus inventos transformaron la comunicación, la navegación y la guerra.",
+        "Su filosofía influyó en toda Asia oriental.",
+        "Sus tradiciones, como el Año Nuevo con linternas, siguen vivas.",
+        "La Gran Muralla y la caligrafía son símbolos de su cultura."
+      ],
+      "dato": "La palabra “福” (fú) de la imagen significa “buena suerte” y se pone en las puertas durante el Año Nuevo chino."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🌏",
+      "p": "¿En qué continente surgió la civilización china?",
+      "o": [
+        "Asia",
+        "África",
+        "Europa",
+        "América"
+      ],
+      "e": "En Asia."
+    },
+    {
+      "i": "🏞️",
+      "p": "¿Junto a qué ríos surgió?",
+      "o": [
+        "Amarillo (Huang He) y Yangtsé",
+        "Nilo y Tigris",
+        "Éufrates y Danubio",
+        "Ganges y Volga"
+      ],
+      "e": "Junto al río Amarillo y el Yangtsé."
+    },
+    {
+      "i": "⏳",
+      "p": "¿Cuánto hace que se desarrolló, según la infografía?",
+      "o": [
+        "Más de 5,000 años",
+        "Unos 500 años",
+        "Unos 100 años",
+        "Unos 1,000 años"
+      ],
+      "e": "Hace más de 5,000 años."
+    },
+    {
+      "i": "🌾",
+      "p": "¿Con qué comenzó su desarrollo?",
+      "o": [
+        "Con las primeras aldeas agrícolas",
+        "Con grandes ciudades industriales",
+        "Con el uso de la pólvora",
+        "Con la construcción del ferrocarril"
+      ],
+      "e": "Con las primeras aldeas agrícolas."
+    },
+    {
+      "i": "👑",
+      "p": "¿Cuál fue la primera dinastía, casi legendaria?",
+      "o": [
+        "Xia",
+        "Han",
+        "Qin",
+        "Zhou"
+      ],
+      "e": "La dinastía Xia."
+    },
+    {
+      "i": "✍️",
+      "p": "¿En qué dinastía se desarrolló la escritura, según la infografía?",
+      "o": [
+        "Shang",
+        "Xia",
+        "Qin",
+        "Han"
+      ],
+      "e": "En la dinastía Shang."
+    },
+    {
+      "i": "🧠",
+      "p": "¿Qué destacó en la dinastía Zhou?",
+      "o": [
+        "La filosofía y el orden social",
+        "La unificación del país",
+        "La Ruta de la Seda",
+        "La imprenta"
+      ],
+      "e": "Filosofía y orden social."
+    },
+    {
+      "i": "🧱",
+      "p": "¿Qué hizo la dinastía Qin?",
+      "o": [
+        "Unificó el país",
+        "Inventó la escritura",
+        "Fundó la Ruta de la Seda",
+        "Introdujo el budismo"
+      ],
+      "e": "Unificó el país."
+    },
+    {
+      "i": "🐪",
+      "p": "¿Con qué dinastía se asocia la Ruta de la Seda?",
+      "o": [
+        "Han",
+        "Xia",
+        "Shang",
+        "Zhou"
+      ],
+      "e": "Con la dinastía Han."
+    },
+    {
+      "i": "📃",
+      "p": "¿Cuál de estos es un aporte de China?",
+      "o": [
+        "El papel",
+        "El arado de hierro europeo",
+        "La rueda cuneiforme",
+        "El teatro griego"
+      ],
+      "e": "El papel."
+    },
+    {
+      "i": "🧭",
+      "p": "¿Qué instrumento de orientación inventaron?",
+      "o": [
+        "La brújula",
+        "El astrolabio",
+        "El reloj de sol",
+        "El sextante"
+      ],
+      "e": "La brújula."
+    },
+    {
+      "i": "💥",
+      "p": "¿Cuál de estos también es invento chino?",
+      "o": [
+        "La pólvora",
+        "La electricidad",
+        "El telégrafo",
+        "El motor de vapor"
+      ],
+      "e": "La pólvora."
+    },
+    {
+      "i": "🖨️",
+      "p": "¿Qué invento permitió copiar libros con rapidez?",
+      "o": [
+        "La imprenta",
+        "El papiro",
+        "La tablilla",
+        "El telar"
+      ],
+      "e": "La imprenta."
+    },
+    {
+      "i": "🧑‍🌾",
+      "p": "¿A qué se dedicaban los antiguos chinos?",
+      "o": [
+        "Agricultura, artesanía y comercio",
+        "Solo a la guerra",
+        "Solo a la navegación",
+        "Solo a la caza"
+      ],
+      "e": "A la agricultura, la artesanía y el comercio."
+    },
+    {
+      "i": "📚",
+      "p": "¿Cuál de estas es una filosofía de China?",
+      "o": [
+        "El confucianismo",
+        "El estoicismo",
+        "El humanismo",
+        "El positivismo"
+      ],
+      "e": "El confucianismo; también taoísmo y budismo."
+    },
+    {
+      "i": "☯️",
+      "p": "¿Qué símbolo aparece junto a la filosofía y religión?",
+      "o": [
+        "El yin y yang",
+        "La cruz",
+        "La media luna",
+        "La estrella de David"
+      ],
+      "e": "El yin y yang."
+    },
+    {
+      "i": "🏮",
+      "p": "¿Qué dejaron las civilizaciones antiguas de China?",
+      "o": [
+        "Un legado cultural y tecnológico vigente hoy",
+        "Nada que se conserve",
+        "Solo palacios",
+        "Únicamente monedas"
+      ],
+      "e": "Dejaron un legado cultural y tecnológico que sigue vigente."
+    }
+  ]
+},
+{
+  "id": "grecia",
+  "emoji": "🏛️",
+  "titulo": "Grecia",
+  "corto": "Una gran civilización antigua · 2000–146 a.C.",
+  "imagen": "infografia-grecia.jpg",
+  "alt": "Infografía de Grecia: dónde estaba, cuándo surgió, grandes culturas, aportaciones, vida cotidiana, religión y mitología, arquitectura y legado.",
+  "porJuego": 10,
+  "dim": [
+    1312,
+    1199
+  ],
+  "zonas": [
+    {
+      "t": "¿Dónde estaba?",
+      "r": [
+        10,
+        195,
+        525,
+        265
+      ],
+      "intro": "En el <b>sureste de Europa</b>, en la península de los <b>Balcanes</b>, junto al mar Egeo y el Mediterráneo.",
+      "puntos": [
+        "Su territorio era montañoso, con muchas islas y costas.",
+        "Las montañas dividieron a la población en <b>ciudades independientes</b>.",
+        "El mar fue clave: comerciaron y navegaron por todo el Mediterráneo.",
+        "Fundaron colonias en Italia, Turquía y otras costas."
+      ],
+      "dato": "Los griegos se llamaban a sí mismos “helenos” y a su país “Hélade”."
+    },
+    {
+      "t": "¿Cuándo surgió?",
+      "r": [
+        545,
+        215,
+        640,
+        250
+      ],
+      "intro": "Se desarrolló aproximadamente desde el <b>2000 a.C.</b> hasta el <b>146 a.C.</b>, con la caída de su último reino.",
+      "puntos": [
+        "Empezó con las primeras culturas de la Edad de Bronce.",
+        "Alcanzó su mayor esplendor en la <b>época clásica</b> (siglos V–IV a.C.).",
+        "Alejandro Magno expandió su cultura hasta Egipto y la India.",
+        "En el <b>146 a.C.</b> Roma conquistó Grecia."
+      ],
+      "dato": "El año 146 a.C. coincide con la destrucción de la ciudad de Corinto por los romanos."
+    },
+    {
+      "t": "Grandes culturas",
+      "r": [
+        8,
+        468,
+        610,
+        285
+      ],
+      "intro": "Cuatro periodos: <b>micénica, arcaica, clásica y helenística</b>.",
+      "puntos": [
+        "<b>Época micénica</b> (1600–1100 a.C.): ciudades fortificadas y reyes guerreros.",
+        "<b>Época arcaica</b> (800–500 a.C.): nacieron las polis y se inició la escritura alfabética.",
+        "<b>Época clásica</b> (500–323 a.C.): auge de Atenas, democracia y filosofía.",
+        "<b>Época helenística</b> (323–146 a.C.): la cultura griega se extendió con Alejandro Magno."
+      ],
+      "dato": "La vasija de la imagen, con figuras negras, es un ejemplo de la cerámica griega."
+    },
+    {
+      "t": "Aportaciones",
+      "r": [
+        625,
+        468,
+        640,
+        285
+      ],
+      "intro": "Democracia, filosofía, matemáticas, teatro, Juegos Olímpicos y arquitectura.",
+      "puntos": [
+        "<b>La democracia</b>: en Atenas los ciudadanos votaban las decisiones.",
+        "<b>La filosofía</b>: Sócrates, Platón y Aristóteles.",
+        "<b>Matemáticas y geometría</b>: Pitágoras, Euclides y Arquímedes.",
+        "<b>El teatro</b>, <b>los Juegos Olímpicos</b> y la <b>arquitectura</b> con templos y columnas."
+      ],
+      "dato": "En la democracia ateniense solo votaban los hombres libres y ciudadanos; mujeres, extranjeros y esclavos no."
+    },
+    {
+      "t": "Vida cotidiana",
+      "r": [
+        8,
+        755,
+        690,
+        225
+      ],
+      "intro": "Vivían en <b>ciudades-estado (polis)</b>, como Atenas y Esparta.",
+      "puntos": [
+        "Se dedicaban al <b>comercio, la agricultura, la artesanía y la navegación</b>.",
+        "Atenas valoraba la educación, el arte y la política.",
+        "Esparta se centraba en la disciplina militar.",
+        "Los espacios públicos, como el ágora, eran el centro de la vida social."
+      ],
+      "dato": "El ágora era una plaza donde se hacían los mercados y se debatían las ideas."
+    },
+    {
+      "t": "Religión y mitología",
+      "r": [
+        705,
+        755,
+        600,
+        225
+      ],
+      "intro": "Adoraban a <b>muchos dioses</b>: Zeus, Atenea, Apolo y Afrodita.",
+      "puntos": [
+        "<b>Zeus</b>: rey de los dioses; su arma era el rayo.",
+        "<b>Atenea</b>: diosa de la sabiduría; protegía Atenas.",
+        "<b>Apolo</b>: dios de la luz, la música y las artes; <b>Afrodita</b>: diosa del amor.",
+        "Sus <b>mitos</b> explicaban el origen del mundo y sus tradiciones."
+      ],
+      "dato": "Se creía que los dioses vivían en el monte Olimpo, la montaña más alta de Grecia."
+    },
+    {
+      "t": "Arquitectura",
+      "r": [
+        8,
+        985,
+        690,
+        205
+      ],
+      "intro": "Construyeron <b>templos, teatros y acrópolis</b>; destacaron por sus <b>columnas</b>.",
+      "puntos": [
+        "<b>Orden dórico</b>: columna sencilla y robusta.",
+        "<b>Orden jónico</b>: columna más delgada, con volutas (espirales).",
+        "<b>Orden corintio</b>: el más decorado, con hojas de acanto.",
+        "El <b>Partenón</b>, en la Acrópolis de Atenas, es su obra más famosa."
+      ],
+      "dato": "El Partenón se dedicó a la diosa Atenea y se construyó en el siglo V a.C."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        708,
+        985,
+        598,
+        205
+      ],
+      "intro": "Influyó en el mundo occidental: <b>democracia, filosofía, artes, ciencia y Juegos Olímpicos</b>.",
+      "puntos": [
+        "La idea de que el pueblo participe en el gobierno nació en Atenas.",
+        "Su filosofía y su ciencia son base del pensamiento occidental.",
+        "El teatro, la literatura y el arte griegos siguen estudiándose.",
+        "Los <b>Juegos Olímpicos</b> modernos nacieron en 1896, inspirados en los antiguos."
+      ],
+      "dato": "Los primeros Juegos Olímpicos de la antigüedad se celebraron en Olimpia, en el año 776 a.C."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🌍",
+      "p": "¿En qué continente se ubicaba Grecia?",
+      "o": [
+        "Europa",
+        "Asia",
+        "África",
+        "América"
+      ],
+      "e": "En el sureste de Europa."
+    },
+    {
+      "i": "🌊",
+      "p": "¿Junto a qué mares se encontraba?",
+      "o": [
+        "Egeo y Mediterráneo",
+        "Rojo y Muerto",
+        "Báltico y del Norte",
+        "Caribe y Pacífico"
+      ],
+      "e": "Junto al mar Egeo y el Mediterráneo."
+    },
+    {
+      "i": "⛰️",
+      "p": "¿En qué península estaba?",
+      "o": [
+        "Los Balcanes",
+        "Ibérica",
+        "Arábiga",
+        "Escandinava"
+      ],
+      "e": "En la península de los Balcanes."
+    },
+    {
+      "i": "📅",
+      "p": "¿Desde cuándo se desarrolló, aproximadamente?",
+      "o": [
+        "2000 a.C.",
+        "500 d.C.",
+        "1000 d.C.",
+        "100 a.C."
+      ],
+      "e": "Desde el 2000 a.C."
+    },
+    {
+      "i": "🏁",
+      "p": "¿Qué año marca el fin, según la infografía?",
+      "o": [
+        "146 a.C.",
+        "30 a.C.",
+        "476 d.C.",
+        "539 a.C."
+      ],
+      "e": "El 146 a.C."
+    },
+    {
+      "i": "🗓️",
+      "p": "¿Cuál es el periodo de 500 a 323 a.C.?",
+      "o": [
+        "Época clásica",
+        "Época micénica",
+        "Época arcaica",
+        "Época helenística"
+      ],
+      "e": "La época clásica."
+    },
+    {
+      "i": "🛡️",
+      "p": "¿Cuál es la época más antigua de las cuatro?",
+      "o": [
+        "Micénica",
+        "Arcaica",
+        "Clásica",
+        "Helenística"
+      ],
+      "e": "La época micénica (1600–1100 a.C.)."
+    },
+    {
+      "i": "🗳️",
+      "p": "¿Qué sistema político es un aporte griego?",
+      "o": [
+        "La democracia",
+        "La monarquía absoluta",
+        "El virreinato",
+        "El feudalismo"
+      ],
+      "e": "La democracia."
+    },
+    {
+      "i": "🤔",
+      "p": "¿Quién de estos fue un filósofo griego?",
+      "o": [
+        "Sócrates",
+        "Hammurabi",
+        "Confucio",
+        "Leonardo"
+      ],
+      "e": "Sócrates, Platón y Aristóteles."
+    },
+    {
+      "i": "🎭",
+      "p": "¿Qué arte se desarrolló en Grecia?",
+      "o": [
+        "El teatro",
+        "El cine",
+        "La fotografía",
+        "El cómic"
+      ],
+      "e": "El teatro."
+    },
+    {
+      "i": "🏅",
+      "p": "¿Qué evento deportivo es de origen griego?",
+      "o": [
+        "Los Juegos Olímpicos",
+        "El Mundial de futbol",
+        "Los gladiadores",
+        "Las carreras de trineos"
+      ],
+      "e": "Los Juegos Olímpicos."
+    },
+    {
+      "i": "🏙️",
+      "p": "¿Cómo se llamaban sus ciudades-estado?",
+      "o": [
+        "Polis",
+        "Zigurats",
+        "Dinastías",
+        "Virreinatos"
+      ],
+      "e": "Polis, como Atenas y Esparta."
+    },
+    {
+      "i": "⚡",
+      "p": "¿Quién era Zeus?",
+      "o": [
+        "El rey de los dioses",
+        "El dios del mar",
+        "La diosa de la sabiduría",
+        "El dios de la guerra"
+      ],
+      "e": "Zeus, el rey de los dioses."
+    },
+    {
+      "i": "🦉",
+      "p": "¿Cuál de estos era una diosa griega?",
+      "o": [
+        "Atenea",
+        "Ra",
+        "Inanna",
+        "Isis"
+      ],
+      "e": "Atenea; también Afrodita."
+    },
+    {
+      "i": "🏛️",
+      "p": "¿Cuál de estos es un orden de columnas griego?",
+      "o": [
+        "Corintio",
+        "Toscano",
+        "Compuesto romano",
+        "Gótico"
+      ],
+      "e": "Dórico, jónico y corintio."
+    },
+    {
+      "i": "🏺",
+      "p": "¿Cómo se llama el templo más famoso, en la Acrópolis de Atenas?",
+      "o": [
+        "El Partenón",
+        "El Coliseo",
+        "La Gran Pirámide",
+        "El Panteón"
+      ],
+      "e": "El Partenón."
+    },
+    {
+      "i": "🌟",
+      "p": "¿Cuál es un legado griego?",
+      "o": [
+        "La democracia y la filosofía",
+        "El papel y la pólvora",
+        "Los zigurats",
+        "La escritura jeroglífica"
+      ],
+      "e": "La democracia, la filosofía, las artes, la ciencia y los Juegos Olímpicos."
+    }
+  ]
+},
+{
+  "id": "roma",
+  "emoji": "🏟️",
+  "titulo": "Roma",
+  "corto": "Una civilización que marcó la historia",
+  "imagen": "infografia-roma.jpg",
+  "alt": "Infografía de Roma: qué fue, cuándo existió, historia, logros importantes, gobierno, sociedad y legado.",
+  "porJuego": 10,
+  "dim": [
+    1224,
+    1285
+  ],
+  "zonas": [
+    {
+      "t": "¿Qué fue?",
+      "r": [
+        8,
+        70,
+        325,
+        235
+      ],
+      "intro": "Una gran civilización de la antigüedad que se desarrolló en <b>Italia</b> y se extendió por Europa, África y Asia.",
+      "puntos": [
+        "Su ciudad principal era <b>Roma</b>, a orillas del río Tíber.",
+        "Llegó a dominar toda la cuenca del Mediterráneo, al que llamaban “Mare Nostrum” (nuestro mar).",
+        "Sus habitantes hablaban <b>latín</b>.",
+        "Su territorio llegó a abarcar millones de kilómetros cuadrados."
+      ],
+      "dato": "La leyenda dice que Roma fue fundada en el 753 a.C. por Rómulo, quien fue amamantado por una loba junto a su hermano Remo."
+    },
+    {
+      "t": "¿Cuándo existió?",
+      "r": [
+        895,
+        70,
+        325,
+        235
+      ],
+      "intro": "Desde el <b>siglo VIII a.C.</b> hasta el <b>siglo V d.C.</b> (su apogeo fue entre el siglo I a.C. y el II d.C.).",
+      "puntos": [
+        "Comenzó como una aldea en el siglo VIII a.C.",
+        "Su <b>apogeo</b> fue entre el siglo I a.C. y el II d.C.",
+        "El Imperio romano de Occidente terminó en el <b>476 d.C.</b>",
+        "Duró más de 1,200 años."
+      ],
+      "dato": "El Imperio romano de Oriente (Imperio bizantino) continuó hasta 1453."
+    },
+    {
+      "t": "Historia",
+      "r": [
+        8,
+        345,
+        320,
+        415
+      ],
+      "intro": "Pasó de <b>aldea en el Lacio</b> a <b>república</b> y luego a <b>imperio</b>.",
+      "puntos": [
+        "Se originó como una pequeña aldea en el <b>Lacio</b>.",
+        "Fue una <b>república</b> entre 509 y 27 a.C.",
+        "Después se convirtió en <b>imperio</b> (27 a.C.–476 d.C.).",
+        "Fue conquistando territorios y creando una gran cultura."
+      ],
+      "dato": "El primer emperador fue Augusto, en el año 27 a.C."
+    },
+    {
+      "t": "Logros importantes",
+      "r": [
+        893,
+        390,
+        325,
+        410
+      ],
+      "intro": "Arquitectura, derecho, ingeniería y lengua.",
+      "puntos": [
+        "<b>Arquitectura</b>: Coliseo, acueductos y templos.",
+        "<b>Derecho</b>: leyes que aún influyen hoy.",
+        "<b>Ingeniería</b>: carreteras, puentes y sistemas de agua.",
+        "<b>Lengua y cultura</b>: el latín y su legado cultural."
+      ],
+      "dato": "Se decía que “todos los caminos llevan a Roma”, por su enorme red de calzadas."
+    },
+    {
+      "t": "Gobierno",
+      "r": [
+        8,
+        780,
+        420,
+        495
+      ],
+      "intro": "Fue una <b>república</b> y después un <b>imperio</b>.",
+      "puntos": [
+        "<b>República</b>: gobernada por <b>senadores y magistrados</b> (cónsules).",
+        "<b>Imperio</b>: gobernado por un <b>emperador</b>.",
+        "El Senado aconsejaba y controlaba las decisiones en la república.",
+        "Las siglas <b>SPQR</b> (Senatus Populusque Romanus) significan “el Senado y el pueblo romano”."
+      ],
+      "dato": "Julio César fue asesinado en el 44 a.C., en una época de crisis de la república."
+    },
+    {
+      "t": "Sociedad",
+      "r": [
+        440,
+        780,
+        440,
+        490
+      ],
+      "intro": "Estaba dividida en clases: <b>patricios, plebeyos y esclavos</b>.",
+      "puntos": [
+        "<b>Patricios</b>: nobles y ricos.",
+        "<b>Plebeyos</b>: campesinos, artesanos y comerciantes.",
+        "<b>Esclavos</b>: personas sin derechos.",
+        "Con el tiempo los plebeyos lograron tener más derechos políticos."
+      ],
+      "dato": "Las Leyes de las Doce Tablas (siglo V a.C.) fueron las primeras leyes escritas de Roma."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        895,
+        810,
+        320,
+        460
+      ],
+      "intro": "Su <b>cultura, idioma, leyes y obras arquitectónicas</b> influyen en el mundo actual.",
+      "puntos": [
+        "Español, francés, italiano y portugués vienen del <b>latín</b>.",
+        "Sus leyes son base del derecho en muchos países.",
+        "Se siguen usando el arco, la bóveda y el concreto.",
+        "Roma dejó “una huella eterna en la historia”."
+      ],
+      "dato": "Muchas palabras en español vienen del latín, como “agua” (aqua) o “amigo” (amicus)."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🏛️",
+      "p": "¿Dónde se desarrolló Roma?",
+      "o": [
+        "En Italia",
+        "En Egipto",
+        "En Grecia",
+        "En Mesopotamia"
+      ],
+      "e": "En Italia."
+    },
+    {
+      "i": "🌍",
+      "p": "¿Por qué continentes se extendió?",
+      "o": [
+        "Europa, África y Asia",
+        "Solo América",
+        "Solo Oceanía",
+        "Solo Europa"
+      ],
+      "e": "Por gran parte de Europa, África y Asia."
+    },
+    {
+      "i": "⏳",
+      "p": "¿Desde cuándo existió?",
+      "o": [
+        "Siglo VIII a.C.",
+        "Siglo X d.C.",
+        "Siglo V a.C.",
+        "Siglo XV d.C."
+      ],
+      "e": "Desde el siglo VIII a.C."
+    },
+    {
+      "i": "🏁",
+      "p": "¿Hasta cuándo, según la infografía?",
+      "o": [
+        "Siglo V d.C.",
+        "Siglo II a.C.",
+        "Siglo X d.C.",
+        "Siglo I a.C."
+      ],
+      "e": "Hasta el siglo V d.C."
+    },
+    {
+      "i": "🌟",
+      "p": "¿Cuándo fue su apogeo?",
+      "o": [
+        "Entre el siglo I a.C. y el II d.C.",
+        "Entre el siglo VIII y VII a.C.",
+        "En el siglo V d.C.",
+        "En el siglo X d.C."
+      ],
+      "e": "Entre el siglo I a.C. y el II d.C."
+    },
+    {
+      "i": "🏘️",
+      "p": "¿Cómo se originó Roma?",
+      "o": [
+        "Como una pequeña aldea en el Lacio",
+        "Como un imperio",
+        "Como una colonia griega",
+        "Como una dinastía"
+      ],
+      "e": "Como una pequeña aldea en el Lacio."
+    },
+    {
+      "i": "🗳️",
+      "p": "¿Entre qué años fue república?",
+      "o": [
+        "509–27 a.C.",
+        "27 a.C.–476 d.C.",
+        "800–500 a.C.",
+        "1500–1000 a.C."
+      ],
+      "e": "Entre 509 y 27 a.C."
+    },
+    {
+      "i": "👑",
+      "p": "¿Entre qué años fue imperio?",
+      "o": [
+        "27 a.C.–476 d.C.",
+        "509–27 a.C.",
+        "753–509 a.C.",
+        "476–1453 d.C."
+      ],
+      "e": "Del 27 a.C. al 476 d.C."
+    },
+    {
+      "i": "📜",
+      "p": "¿Quiénes gobernaban en la república?",
+      "o": [
+        "Senadores y magistrados",
+        "Un emperador",
+        "Un faraón",
+        "Un virrey"
+      ],
+      "e": "Senadores y magistrados."
+    },
+    {
+      "i": "🦅",
+      "p": "¿Quién gobernaba en el imperio?",
+      "o": [
+        "Un emperador",
+        "Un cónsul electo",
+        "Los plebeyos",
+        "Un virrey"
+      ],
+      "e": "Un emperador."
+    },
+    {
+      "i": "🔴",
+      "p": "¿Quiénes eran los patricios?",
+      "o": [
+        "Nobles y ricos",
+        "Campesinos y artesanos",
+        "Personas sin derechos",
+        "Soldados"
+      ],
+      "e": "Nobles y ricos."
+    },
+    {
+      "i": "🔵",
+      "p": "¿Quiénes eran los plebeyos?",
+      "o": [
+        "Campesinos, artesanos y comerciantes",
+        "Nobles y ricos",
+        "Esclavos",
+        "Emperadores"
+      ],
+      "e": "Campesinos, artesanos y comerciantes."
+    },
+    {
+      "i": "⛓️",
+      "p": "¿Cómo se llamaba a las personas sin derechos?",
+      "o": [
+        "Esclavos",
+        "Patricios",
+        "Plebeyos",
+        "Senadores"
+      ],
+      "e": "Esclavos."
+    },
+    {
+      "i": "🏟️",
+      "p": "¿Cuál es una obra arquitectónica romana?",
+      "o": [
+        "El Coliseo",
+        "El Partenón",
+        "Las pirámides de Giza",
+        "La Puerta de Ishtar"
+      ],
+      "e": "El Coliseo, los acueductos y los templos."
+    },
+    {
+      "i": "🛣️",
+      "p": "¿Qué lograron en ingeniería?",
+      "o": [
+        "Carreteras, puentes y sistemas de agua",
+        "Rascacielos",
+        "Aviones",
+        "Ferrocarriles de vapor"
+      ],
+      "e": "Carreteras, puentes y sistemas de agua."
+    },
+    {
+      "i": "🗣️",
+      "p": "¿Qué lengua hablaban los romanos?",
+      "o": [
+        "El latín",
+        "El griego",
+        "El árabe",
+        "El náhuatl"
+      ],
+      "e": "El latín."
+    },
+    {
+      "i": "⚖️",
+      "p": "¿Qué dejó Roma como legado?",
+      "o": [
+        "Cultura, idioma, leyes y obras arquitectónicas",
+        "Solo ruinas",
+        "Solo monedas",
+        "Nada, desapareció por completo"
+      ],
+      "e": "Su cultura, idioma, leyes y obras arquitectónicas influyen hoy."
+    }
+  ]
+},
+{
+  "id": "cristianismo",
+  "emoji": "✝️",
+  "titulo": "El Cristianismo",
+  "corto": "Una fe que transformó el mundo",
+  "imagen": "infografia-cristianismo.jpg",
+  "alt": "Infografía del Cristianismo: qué es, origen, creencias principales, símbolos, ramas principales, cómo se practica e importancia.",
+  "porJuego": 10,
+  "dim": [
+    1224,
+    1285
+  ],
+  "zonas": [
+    {
+      "t": "¿Qué es?",
+      "r": [
+        8,
+        190,
+        360,
+        250
+      ],
+      "intro": "Una <b>religión monoteísta</b> que cree en Dios y en <b>Jesucristo</b>, a quien considera el Hijo de Dios y salvador de la humanidad.",
+      "puntos": [
+        "<b>Monoteísta</b> significa que cree en un solo Dios.",
+        "Sus seguidores se llaman <b>cristianos</b>.",
+        "Es la religión con más seguidores del mundo.",
+        "Se basa en las enseñanzas de Jesús, recogidas en la Biblia."
+      ],
+      "dato": "La palabra “Cristo” viene del griego y significa “el ungido”, igual que “Mesías” en hebreo."
+    },
+    {
+      "t": "Origen",
+      "r": [
+        858,
+        195,
+        360,
+        265
+      ],
+      "intro": "Surgió en el <b>siglo I d.C.</b> en <b>Judea</b> (actual Israel), a partir de las enseñanzas de <b>Jesús de Nazaret</b>.",
+      "puntos": [
+        "Judea era entonces una provincia del Imperio romano.",
+        "Jesús predicó el amor a Dios y al prójimo.",
+        "Sus discípulos y apóstoles difundieron su mensaje.",
+        "Al principio fue perseguido; en el año 313 se permitió en el Imperio romano y en 380 se hizo religión oficial."
+      ],
+      "dato": "Nuestro calendario cuenta los años a partir del nacimiento de Jesús: antes de Cristo (a.C.) y después de Cristo (d.C.)."
+    },
+    {
+      "t": "Creencias principales",
+      "r": [
+        8,
+        455,
+        365,
+        325
+      ],
+      "intro": "Cuatro creencias centrales.",
+      "puntos": [
+        "<b>Dios es uno y todopoderoso.</b>",
+        "<b>Jesús es el Mesías y resucitó.</b>",
+        "Se vive el <b>amor al prójimo, la fe y la esperanza</b>.",
+        "Se espera la <b>vida eterna</b>."
+      ],
+      "dato": "Los cristianos celebran la resurrección de Jesús en la Pascua."
+    },
+    {
+      "t": "Símbolos",
+      "r": [
+        900,
+        470,
+        315,
+        330
+      ],
+      "intro": "La <b>cruz</b> y la <b>Biblia</b>.",
+      "puntos": [
+        "<b>Cruz</b>: representa la fe y el sacrificio de Jesús.",
+        "<b>Biblia</b>: libro sagrado con sus enseñanzas.",
+        "La Biblia tiene el Antiguo Testamento y el Nuevo Testamento.",
+        "Otros símbolos conocidos son el pez y la paloma."
+      ],
+      "dato": "La Biblia es el libro más traducido y más distribuido de la historia."
+    },
+    {
+      "t": "Ramas principales",
+      "r": [
+        8,
+        800,
+        490,
+        470
+      ],
+      "intro": "Se divide en varias <b>denominaciones</b>: catolicismo, protestantismo y ortodoxia.",
+      "puntos": [
+        "<b>Catolicismo</b>: con el <b>Papa</b> como líder.",
+        "<b>Protestantismo</b>: con diversas iglesias; surgió en el siglo XVI, con la Reforma.",
+        "<b>Ortodoxia</b>: con tradición oriental.",
+        "La Basílica de San Pedro, en el Vaticano, es el centro del catolicismo."
+      ],
+      "dato": "Las iglesias católica y ortodoxa se separaron en 1054; el protestantismo nació con Martín Lutero en 1517."
+    },
+    {
+      "t": "¿Cómo se practica?",
+      "r": [
+        505,
+        830,
+        435,
+        440
+      ],
+      "intro": "Mediante la <b>oración</b>, los <b>sacramentos</b> y siguiendo los <b>mandamientos</b> y el ejemplo de Jesús.",
+      "puntos": [
+        "<b>Oración</b>: hablar con Dios, como el Padre Nuestro.",
+        "<b>Sacramentos</b>: como el bautismo y la eucaristía.",
+        "Seguir los <b>mandamientos</b> de Dios.",
+        "Seguir el ejemplo de Jesús: amar, perdonar y ayudar."
+      ],
+      "dato": "Los cristianos se reúnen cada domingo para celebrar misa o culto."
+    },
+    {
+      "t": "Importancia",
+      "r": [
+        950,
+        830,
+        268,
+        440
+      ],
+      "intro": "Ha influido en la <b>cultura, el arte, la política y los valores</b> de millones de personas.",
+      "puntos": [
+        "Inspiró arte, música y arquitectura, como las catedrales.",
+        "Influyó en la política y las leyes de muchos países.",
+        "En México, la religión católica llegó con la conquista.",
+        "Su mensaje central es el <b>amor</b>."
+      ],
+      "dato": "Hoy hay más de 2,000 millones de cristianos en el mundo, según cálculos habituales."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "✝️",
+      "p": "¿En quién cree principalmente el cristianismo?",
+      "o": [
+        "En Dios y en Jesucristo",
+        "En muchos dioses",
+        "En la naturaleza únicamente",
+        "En los antepasados"
+      ],
+      "e": "En Dios y en Jesucristo."
+    },
+    {
+      "i": "☝️",
+      "p": "¿Qué significa que sea una religión monoteísta?",
+      "o": [
+        "Que cree en un solo Dios",
+        "Que cree en muchos dioses",
+        "Que no cree en dioses",
+        "Que adora al sol"
+      ],
+      "e": "Cree en un solo Dios."
+    },
+    {
+      "i": "📅",
+      "p": "¿En qué siglo surgió?",
+      "o": [
+        "Siglo I d.C.",
+        "Siglo V a.C.",
+        "Siglo X d.C.",
+        "Siglo XV d.C."
+      ],
+      "e": "En el siglo I d.C."
+    },
+    {
+      "i": "🗺️",
+      "p": "¿Dónde surgió?",
+      "o": [
+        "En Judea (actual Israel)",
+        "En Roma",
+        "En Grecia",
+        "En Egipto"
+      ],
+      "e": "En Judea."
+    },
+    {
+      "i": "👤",
+      "p": "¿A partir de las enseñanzas de quién surgió?",
+      "o": [
+        "Jesús de Nazaret",
+        "Mahoma",
+        "Confucio",
+        "Buda"
+      ],
+      "e": "De Jesús de Nazaret."
+    },
+    {
+      "i": "🙌",
+      "p": "¿Qué cree el cristianismo sobre Jesús?",
+      "o": [
+        "Que es el Mesías y resucitó",
+        "Que fue solo un rey",
+        "Que fue un filósofo griego",
+        "Que fue un emperador"
+      ],
+      "e": "Que es el Mesías y resucitó."
+    },
+    {
+      "i": "❤️",
+      "p": "¿Qué valores se viven, según las creencias principales?",
+      "o": [
+        "Amor al prójimo, fe y esperanza",
+        "Venganza y poder",
+        "Riqueza y fama",
+        "Guerra y conquista"
+      ],
+      "e": "Amor al prójimo, fe y esperanza."
+    },
+    {
+      "i": "🌈",
+      "p": "¿Qué se espera, según sus creencias?",
+      "o": [
+        "La vida eterna",
+        "La reencarnación",
+        "El olvido",
+        "La conquista del mundo"
+      ],
+      "e": "La vida eterna."
+    },
+    {
+      "i": "⛪",
+      "p": "¿Qué representa la cruz?",
+      "o": [
+        "La fe y el sacrificio de Jesús",
+        "La victoria militar",
+        "El sol",
+        "El comercio"
+      ],
+      "e": "La fe y el sacrificio de Jesús."
+    },
+    {
+      "i": "📖",
+      "p": "¿Cuál es el libro sagrado del cristianismo?",
+      "o": [
+        "La Biblia",
+        "El Corán",
+        "Los Vedas",
+        "El Popol Vuh"
+      ],
+      "e": "La Biblia."
+    },
+    {
+      "i": "🇻🇦",
+      "p": "¿Quién es el líder del catolicismo?",
+      "o": [
+        "El Papa",
+        "El Dalái Lama",
+        "El faraón",
+        "El rabino"
+      ],
+      "e": "El Papa."
+    },
+    {
+      "i": "🌐",
+      "p": "¿Cuál es una de las ramas principales?",
+      "o": [
+        "Protestantismo",
+        "Budismo",
+        "Taoísmo",
+        "Sintoísmo"
+      ],
+      "e": "Catolicismo, protestantismo y ortodoxia."
+    },
+    {
+      "i": "🌅",
+      "p": "¿Cuál es la tradición de la ortodoxia?",
+      "o": [
+        "Oriental",
+        "Maya",
+        "Azteca",
+        "Mesopotámica"
+      ],
+      "e": "Tiene tradición oriental."
+    },
+    {
+      "i": "🙏",
+      "p": "¿Cómo se practica el cristianismo?",
+      "o": [
+        "A través de la oración",
+        "Con sacrificios humanos",
+        "Solo con peregrinaciones",
+        "Sin ceremonias"
+      ],
+      "e": "A través de la oración, los sacramentos y los mandamientos."
+    },
+    {
+      "i": "💧",
+      "p": "¿Cuál de estos es un sacramento mencionado?",
+      "o": [
+        "El bautismo",
+        "La momificación",
+        "La Pascua judía",
+        "El zigurat"
+      ],
+      "e": "El bautismo y la eucaristía."
+    },
+    {
+      "i": "🌍",
+      "p": "¿En qué ha influido el cristianismo?",
+      "o": [
+        "En la cultura, el arte, la política y los valores",
+        "Solo en la agricultura",
+        "Solo en la guerra",
+        "En nada"
+      ],
+      "e": "En la cultura, el arte, la política y los valores."
+    },
+    {
+      "i": "💛",
+      "p": "¿Cuál es su mensaje central?",
+      "o": [
+        "El amor",
+        "El poder",
+        "La riqueza",
+        "La conquista"
+      ],
+      "e": "Su mensaje central es el amor."
+    }
+  ]
+},
+{
+  "id": "renacimiento",
+  "emoji": "🎨",
+  "titulo": "El Renacimiento",
+  "corto": "Siglos XIV–XVI · Un nuevo despertar",
+  "imagen": "infografia-renacimiento.jpg",
+  "alt": "Infografía del Renacimiento: qué es, cuándo y dónde, características, principales exponentes, aportes e importancia.",
+  "porJuego": 10,
+  "dim": [
+    1224,
+    1285
+  ],
+  "zonas": [
+    {
+      "t": "¿Qué es?",
+      "r": [
+        8,
+        205,
+        330,
+        295
+      ],
+      "intro": "Un movimiento <b>cultural, artístico y científico</b> que surgió en Europa y representó el <b>“renacer”</b> del interés por la <b>cultura clásica grecolatina</b>.",
+      "puntos": [
+        "“Renacimiento” significa volver a nacer.",
+        "Se interesó otra vez por el arte, la literatura y las ideas de Grecia y Roma.",
+        "Pasó de una visión centrada en Dios a otra que valoraba también al ser humano.",
+        "Fue un puente entre la Edad Media y la Edad Moderna."
+      ],
+      "dato": "La imprenta de Gutenberg (hacia 1450) ayudó mucho a difundir las nuevas ideas."
+    },
+    {
+      "t": "¿Cuándo y dónde?",
+      "r": [
+        930,
+        195,
+        290,
+        325
+      ],
+      "intro": "Siglos <b>XIV al XVI</b> (1400–1600). Inició en <b>Italia</b> y se extendió por toda Europa.",
+      "puntos": [
+        "Ciudades italianas como <b>Florencia</b>, Venecia y Roma fueron los centros.",
+        "Los ricos comerciantes y banqueros, como la familia Medici, apoyaban a los artistas.",
+        "Después se extendió a Francia, España, Inglaterra y otros países.",
+        "Coincidió con los grandes viajes de exploración, como los de Colón en 1492."
+      ],
+      "dato": "La cúpula roja de la imagen es la de la catedral de Florencia, diseñada por Brunelleschi."
+    },
+    {
+      "t": "Características",
+      "r": [
+        8,
+        525,
+        415,
+        440
+      ],
+      "intro": "Humanismo, recuperación de la cultura clásica, arte y ciencia, razón y realismo.",
+      "puntos": [
+        "<b>Humanismo</b>: interés en el ser humano y su potencial.",
+        "<b>Recuperación de la cultura clásica</b> (Grecia y Roma).",
+        "<b>Desarrollo del arte y la ciencia</b>, con observación y experimentación.",
+        "<b>Confianza en la razón</b> y el conocimiento, y <b>realismo en el arte</b>: perspectiva y proporciones."
+      ],
+      "dato": "La técnica de la perspectiva permitió dibujar la profundidad en una pintura plana."
+    },
+    {
+      "t": "Principales exponentes",
+      "r": [
+        443,
+        550,
+        410,
+        505
+      ],
+      "intro": "Cuatro grandes figuras del Renacimiento.",
+      "puntos": [
+        "<b>Leonardo da Vinci</b> (1452–1519): artista, científico e inventor. Pintó la Mona Lisa.",
+        "<b>Miguel Ángel</b> (1475–1564): escultor y pintor; hizo el David y los frescos de la Capilla Sixtina.",
+        "<b>Rafael Sanzio</b> (1483–1520): pintor; autor de “La escuela de Atenas”.",
+        "<b>Nicolás Maquiavelo</b> (1469–1527): filósofo y escritor político; autor de “El Príncipe”."
+      ],
+      "dato": "El “Hombre de Vitruvio” de la imagen es un dibujo de Leonardo sobre las proporciones del cuerpo humano."
+    },
+    {
+      "t": "Aportes",
+      "r": [
+        868,
+        550,
+        350,
+        490
+      ],
+      "intro": "Grandes obras de arte, avances científicos, nuevas ideas y arquitectura clásica renovada.",
+      "puntos": [
+        "<b>Grandes obras de arte</b>: pinturas, esculturas y edificios que son famosos hasta hoy.",
+        "<b>Avances en la ciencia</b>: Copérnico propuso que la Tierra gira alrededor del Sol.",
+        "<b>Nuevas ideas</b> sobre el ser humano y la sociedad.",
+        "<b>Arquitectura clásica renovada</b>: columnas, arcos y cúpulas inspirados en Grecia y Roma."
+      ],
+      "dato": "El microscopio y el telescopio se desarrollaron o mejoraron en esta época, aunque el telescopio de Galileo es de 1609."
+    },
+    {
+      "t": "Importancia",
+      "r": [
+        225,
+        1075,
+        780,
+        200
+      ],
+      "intro": "Sentó las bases del <b>mundo moderno</b>, al impulsar el conocimiento, el arte y la ciencia y recuperar el valor del ser humano.",
+      "puntos": [
+        "Cambió la forma de pensar: se dio más valor a la razón y la observación.",
+        "Preparó el camino de la Revolución Científica.",
+        "Dio origen a un arte y una arquitectura que siguen admirándose.",
+        "Su espíritu de curiosidad e investigación sigue vigente."
+      ],
+      "dato": "Leonardo da Vinci dejó miles de páginas de notas y dibujos con inventos como máquinas voladoras."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "🎨",
+      "p": "¿Qué fue el Renacimiento?",
+      "o": [
+        "Un movimiento cultural, artístico y científico",
+        "Una guerra",
+        "Una dinastía china",
+        "Un imperio"
+      ],
+      "e": "Un movimiento cultural, artístico y científico."
+    },
+    {
+      "i": "🔄",
+      "p": "¿Qué significa “renacer” en este contexto?",
+      "o": [
+        "El interés por la cultura clásica grecolatina",
+        "El nacimiento de Jesús",
+        "La vuelta de los dinosaurios",
+        "El fin del mundo"
+      ],
+      "e": "El renacer del interés por la cultura clásica grecolatina."
+    },
+    {
+      "i": "📅",
+      "p": "¿En qué siglos ocurrió?",
+      "o": [
+        "Siglos XIV al XVI",
+        "Siglos V a VIII",
+        "Siglos I a III",
+        "Siglos XIX al XX"
+      ],
+      "e": "Siglos XIV al XVI (1400–1600)."
+    },
+    {
+      "i": "🇮🇹",
+      "p": "¿En qué país inició?",
+      "o": [
+        "Italia",
+        "Francia",
+        "España",
+        "Inglaterra"
+      ],
+      "e": "En Italia."
+    },
+    {
+      "i": "🌍",
+      "p": "¿A dónde se extendió después?",
+      "o": [
+        "A toda Europa",
+        "Solo a Asia",
+        "Solo a África",
+        "A ninguna parte"
+      ],
+      "e": "Se extendió por toda Europa."
+    },
+    {
+      "i": "👤",
+      "p": "¿Qué es el humanismo?",
+      "o": [
+        "Interés en el ser humano y su potencial",
+        "Culto a los dioses antiguos",
+        "Rechazo de la ciencia",
+        "Rechazo del arte"
+      ],
+      "e": "Interés en el ser humano y su potencial."
+    },
+    {
+      "i": "🏛️",
+      "p": "¿Qué cultura recuperaron?",
+      "o": [
+        "La clásica (Grecia y Roma)",
+        "La egipcia",
+        "La maya",
+        "La mesopotámica"
+      ],
+      "e": "La cultura clásica de Grecia y Roma."
+    },
+    {
+      "i": "🧠",
+      "p": "¿En qué tuvieron confianza?",
+      "o": [
+        "En la razón y el conocimiento",
+        "En la superstición",
+        "En la magia",
+        "En la guerra"
+      ],
+      "e": "En la razón y el conocimiento."
+    },
+    {
+      "i": "🖼️",
+      "p": "¿Qué se buscaba en el arte?",
+      "o": [
+        "Realismo",
+        "Que todo fuera abstracto",
+        "Eliminar los colores",
+        "Copiar el arte egipcio"
+      ],
+      "e": "Realismo en el arte."
+    },
+    {
+      "i": "🔧",
+      "p": "¿Quién fue artista, científico e inventor?",
+      "o": [
+        "Leonardo da Vinci",
+        "Miguel Ángel",
+        "Rafael Sanzio",
+        "Maquiavelo"
+      ],
+      "e": "Leonardo da Vinci (1452–1519)."
+    },
+    {
+      "i": "🗿",
+      "p": "¿Quién fue escultor y pintor?",
+      "o": [
+        "Miguel Ángel",
+        "Rafael Sanzio",
+        "Maquiavelo",
+        "Leonardo da Vinci"
+      ],
+      "e": "Miguel Ángel (1475–1564)."
+    },
+    {
+      "i": "🖌️",
+      "p": "¿Quién fue pintor, nacido en 1483?",
+      "o": [
+        "Rafael Sanzio",
+        "Miguel Ángel",
+        "Maquiavelo",
+        "Leonardo da Vinci"
+      ],
+      "e": "Rafael Sanzio (1483–1520)."
+    },
+    {
+      "i": "📘",
+      "p": "¿Quién fue filósofo y escritor político?",
+      "o": [
+        "Nicolás Maquiavelo",
+        "Leonardo da Vinci",
+        "Rafael Sanzio",
+        "Miguel Ángel"
+      ],
+      "e": "Nicolás Maquiavelo (1469–1527)."
+    },
+    {
+      "i": "🔬",
+      "p": "¿Qué avanzó en esta época?",
+      "o": [
+        "La ciencia",
+        "Solo la guerra",
+        "Nada en particular",
+        "Solo la pesca"
+      ],
+      "e": "Hubo avances en la ciencia."
+    },
+    {
+      "i": "📚",
+      "p": "¿Qué surgió sobre el ser humano y la sociedad?",
+      "o": [
+        "Nuevas ideas",
+        "Ninguna idea nueva",
+        "Solo prohibiciones",
+        "Solo leyendas"
+      ],
+      "e": "Nuevas ideas sobre el ser humano y la sociedad."
+    },
+    {
+      "i": "🏗️",
+      "p": "¿Qué se renovó en la arquitectura?",
+      "o": [
+        "La arquitectura clásica",
+        "La gótica únicamente",
+        "La maya",
+        "La egipcia"
+      ],
+      "e": "La arquitectura clásica."
+    },
+    {
+      "i": "🌟",
+      "p": "¿Qué bases sentó el Renacimiento?",
+      "o": [
+        "Las del mundo moderno",
+        "Las del Imperio romano",
+        "Las de la Edad Media",
+        "Las del Imperio mexica"
+      ],
+      "e": "Sentó las bases del mundo moderno."
+    }
+  ]
+},
+{
+  "id": "constitucion-1917",
+  "emoji": "📘",
+  "titulo": "Constitución de 1917",
+  "corto": "La ley fundamental de México",
+  "imagen": "infografia-constitucion-1917.jpg",
+  "alt": "Infografía de la Constitución de 1917 en México: qué es, contexto histórico, principales aportes, características, importancia y legado.",
+  "porJuego": 10,
+  "dim": [
+    1224,
+    1285
+  ],
+  "zonas": [
+    {
+      "t": "¿Qué es?",
+      "r": [
+        8,
+        185,
+        365,
+        285
+      ],
+      "intro": "La <b>ley fundamental</b> de México: establece los <b>derechos</b>, organiza el <b>poder del Estado</b> y define la vida democrática del país.",
+      "puntos": [
+        "Su nombre completo es <b>Constitución Política de los Estados Unidos Mexicanos</b>.",
+        "Es la ley más importante: ninguna otra ley puede ir contra ella.",
+        "Reconoce los derechos de las personas.",
+        "Organiza cómo se forma y se limita el poder del gobierno."
+      ],
+      "dato": "Sigue vigente, aunque se le han hecho muchas reformas desde 1917."
+    },
+    {
+      "t": "Contexto histórico",
+      "r": [
+        715,
+        195,
+        505,
+        360
+      ],
+      "intro": "Se promulgó el <b>5 de febrero de 1917</b>, después de la <b>Revolución Mexicana</b>, para garantizar la <b>justicia social</b> y evitar el regreso de los privilegios de unos cuantos.",
+      "puntos": [
+        "Se redactó en el <b>Congreso Constituyente de Querétaro</b>, convocado por <b>Venustiano Carranza</b>.",
+        "Reemplazó a la Constitución de 1857.",
+        "Recogió las demandas de campesinos y obreros de la Revolución.",
+        "Esta infografía ubica la Revolución en 1910–1917; otras fuentes la extienden hasta 1920."
+      ],
+      "dato": "Cada primer lunes de febrero se conmemora el Día de la Constitución."
+    },
+    {
+      "t": "Principales aportes",
+      "r": [
+        8,
+        485,
+        420,
+        490
+      ],
+      "intro": "Derechos laborales, reforma agraria, educación, derechos sociales y división de poderes.",
+      "puntos": [
+        "<b>Derechos laborales</b>: jornada de 8 horas, salario justo y descanso (artículo 123).",
+        "<b>Reforma agraria</b>: derecho a la tierra (artículo 27).",
+        "<b>Educación laica y gratuita</b> (artículo 3).",
+        "<b>Derechos sociales</b> y <b>fortalecimiento de la división de poderes</b>."
+      ],
+      "dato": "La de 1917 fue una de las primeras constituciones del mundo en incluir derechos sociales y laborales."
+    },
+    {
+      "t": "Características",
+      "r": [
+        868,
+        560,
+        350,
+        350
+      ],
+      "intro": "De corte <b>social y progresista</b>; reconoce derechos fundamentales; divide el poder; incluye garantías individuales y sociales.",
+      "puntos": [
+        "<b>Reconoce derechos fundamentales</b> a todas las personas.",
+        "<b>División de poderes</b>: Ejecutivo, Legislativo y Judicial.",
+        "Incluye <b>garantías individuales</b> (como la libertad) y <b>derechos sociales</b>.",
+        "Establece una república representativa, democrática, laica y federal."
+      ],
+      "dato": "Los tres poderes se vigilan entre sí para evitar que alguien concentre todo el poder."
+    },
+    {
+      "t": "Importancia",
+      "r": [
+        8,
+        985,
+        650,
+        290
+      ],
+      "intro": "Consagró los <b>derechos del pueblo mexicano</b>, impulsó la <b>justicia social</b> y sigue siendo la base del <b>orden jurídico</b> de México.",
+      "puntos": [
+        "Dio valor legal a las demandas de la Revolución.",
+        "Protege a trabajadores, campesinos y estudiantes.",
+        "Es la base de todas las leyes del país.",
+        "Su puño en alto en la imagen simboliza la lucha por los derechos."
+      ],
+      "dato": "Una constitución es como las “reglas del juego” que todos —gobierno y ciudadanos— deben respetar."
+    },
+    {
+      "t": "Legado",
+      "r": [
+        665,
+        985,
+        550,
+        290
+      ],
+      "intro": "Un <b>pilar de la identidad nacional</b> y un referente en la protección de los <b>derechos sociales</b> hasta la actualidad.",
+      "puntos": [
+        "Fue ejemplo para otras constituciones del mundo.",
+        "Es parte de la identidad nacional: la bandera, el escudo y la Constitución.",
+        "Sus derechos sociales siguen siendo base de la educación, el trabajo y el campo.",
+        "Se sigue ampliando con nuevas reformas."
+      ],
+      "dato": "La Constitución de 1917 se conserva en Querétaro y en el Archivo General de la Nación."
+    }
+  ],
+  "preguntas": [
+    {
+      "i": "📘",
+      "p": "¿Qué es la Constitución de 1917?",
+      "o": [
+        "La ley fundamental de México",
+        "Un tratado de comercio",
+        "Una ley solo para trabajadores",
+        "Un decreto de la Colonia"
+      ],
+      "e": "Es la ley fundamental de México."
+    },
+    {
+      "i": "📅",
+      "p": "¿Cuándo se promulgó?",
+      "o": [
+        "El 5 de febrero de 1917",
+        "El 16 de septiembre de 1810",
+        "El 20 de noviembre de 1910",
+        "El 13 de agosto de 1521"
+      ],
+      "e": "El 5 de febrero de 1917."
+    },
+    {
+      "i": "🔥",
+      "p": "¿Después de qué hecho histórico se promulgó?",
+      "o": [
+        "De la Revolución Mexicana",
+        "De la Independencia",
+        "Del Porfiriato",
+        "De la Conquista"
+      ],
+      "e": "Después de la Revolución Mexicana."
+    },
+    {
+      "i": "🎯",
+      "p": "¿Qué buscaba garantizar?",
+      "o": [
+        "Justicia social",
+        "Privilegios para pocos",
+        "El regreso del Porfiriato",
+        "Un imperio"
+      ],
+      "e": "Justicia social."
+    },
+    {
+      "i": "🏙️",
+      "p": "¿En qué ciudad se redactó?",
+      "o": [
+        "Querétaro",
+        "Oaxaca",
+        "Guadalajara",
+        "Veracruz"
+      ],
+      "e": "En Querétaro."
+    },
+    {
+      "i": "🧑‍💼",
+      "p": "¿Quién convocó al Congreso Constituyente?",
+      "o": [
+        "Venustiano Carranza",
+        "Porfirio Díaz",
+        "Miguel Hidalgo",
+        "Benito Juárez"
+      ],
+      "e": "Venustiano Carranza."
+    },
+    {
+      "i": "👷",
+      "p": "¿Qué derecho laboral incluyó?",
+      "o": [
+        "La jornada de 8 horas",
+        "La jornada de 16 horas",
+        "Prohibir los sindicatos",
+        "Eliminar el salario"
+      ],
+      "e": "Jornada de 8 horas, salario justo y descanso."
+    },
+    {
+      "i": "🌾",
+      "p": "¿Qué reforma incluyó sobre el campo?",
+      "o": [
+        "La reforma agraria",
+        "La venta de ejidos a extranjeros",
+        "La esclavitud",
+        "El tributo indígena"
+      ],
+      "e": "Reforma agraria: derecho a la tierra."
+    },
+    {
+      "i": "📖",
+      "p": "¿Cómo debía ser la educación?",
+      "o": [
+        "Laica y gratuita",
+        "De pago",
+        "Solo religiosa",
+        "Solo para ricos"
+      ],
+      "e": "Laica y gratuita."
+    },
+    {
+      "i": "🏥",
+      "p": "¿Qué otros derechos se mencionan?",
+      "o": [
+        "Derechos sociales: salud, vivienda y seguridad social",
+        "Derecho a tener esclavos",
+        "Derecho de conquista",
+        "Derecho de los reyes"
+      ],
+      "e": "Derechos sociales: salud, vivienda y seguridad social."
+    },
+    {
+      "i": "⚖️",
+      "p": "¿Cuáles son los tres poderes?",
+      "o": [
+        "Ejecutivo, Legislativo y Judicial",
+        "Militar, religioso y económico",
+        "Rey, virrey y audiencia",
+        "Senado, cónsul y emperador"
+      ],
+      "e": "Ejecutivo, Legislativo y Judicial."
+    },
+    {
+      "i": "🛡️",
+      "p": "¿Qué incluye además de derechos sociales?",
+      "o": [
+        "Garantías individuales",
+        "Títulos de nobleza",
+        "Tributos",
+        "Privilegios de la Iglesia"
+      ],
+      "e": "Garantías individuales."
+    },
+    {
+      "i": "🧭",
+      "p": "¿Cómo es su carácter?",
+      "o": [
+        "Social y progresista",
+        "Monárquico",
+        "Colonial",
+        "Militar"
+      ],
+      "e": "De corte social y progresista."
+    },
+    {
+      "i": "💪",
+      "p": "¿Por qué es importante?",
+      "o": [
+        "Consagró los derechos del pueblo e impulsó la justicia social",
+        "Porque creó un imperio",
+        "Porque abolió la Revolución",
+        "Porque restauró la Colonia"
+      ],
+      "e": "Consagró los derechos del pueblo mexicano e impulsó la justicia social."
+    },
+    {
+      "i": "🏛️",
+      "p": "¿Qué sigue siendo la Constitución hoy?",
+      "o": [
+        "La base del orden jurídico de México",
+        "Un documento sin uso",
+        "Una ley solo local",
+        "Un libro histórico"
+      ],
+      "e": "Sigue siendo la base del orden jurídico de México."
+    },
+    {
+      "i": "🇲🇽",
+      "p": "¿Qué representa su legado?",
+      "o": [
+        "Un pilar de la identidad nacional",
+        "El fin de México",
+        "El regreso de la Colonia",
+        "Un símbolo europeo"
+      ],
+      "e": "Es un pilar de la identidad nacional."
     }
   ]
 }
